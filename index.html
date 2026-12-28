@@ -1332,6 +1332,113 @@ a {
   font-weight: 600;
   margin-top: 6px !important;
 }
+
+/* PENYEMPURNAAN TEMA & STATUS BUKA */
+
+.facility-section {
+  background: #efece1;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.signature-card {
+  border-top: 3px solid var(--gold);
+  background: linear-gradient(180deg, #fbf7ec 0%, #fdfdfb 100%);
+}
+
+.signature-card h4 {
+  color: var(--green);
+}
+
+.hero-image,
+.about-image,
+.service-poster {
+  filter: sepia(0.08) saturate(0.95) brightness(0.98) contrast(1.02);
+}
+
+.store-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e5e9e3;
+  background: #ffffff14;
+  border: 1px solid #ffffff26;
+}
+
+.store-status:empty {
+  display: none;
+}
+
+.store-status .status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #aebbb0;
+  flex-shrink: 0;
+}
+
+.store-status.is-open .status-dot {
+  background: #4ade80;
+  box-shadow: 0 0 0 3px #4ade8033;
+}
+
+.store-status.is-closed .status-dot {
+  background: #e59b7d;
+}
+
+.store-status-contact {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.best-seller-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 3px 9px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: #f5ecd7;
+  border: 1px solid #e6d5ad;
+  color: #8c6a2d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.category-btn-best {
+  border-color: #dfcfa6;
+  color: #8c6a2d;
+}
+
+.category-btn-best.active,
+.category-btn-best:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--green);
+}
+
+.order-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.order-note-spaced {
+  margin-top: 12px;
+}
+
+@media(max-width: 650px) {
+  .order-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 
@@ -1383,6 +1490,7 @@ a {
         <div class="hero-location">
           <span>●</span> Soho Patra Park, Cirebon
         </div>
+        <div class="store-status" id="hero-status" aria-live="polite"></div>
       </div>
 
       <div class="hero-image">
@@ -1399,8 +1507,10 @@ a {
       <span class="eyebrow">THE SAFTI EXPERIENCE</span>
       <h2>Satu tempat,<br><span>banyak cerita.</span></h2>
       <p>
-        Ngopi pagi, meeting siang, makan bareng sore,
-        sampai karaoke malam. Semua ada, nggak perlu pindah tempat.
+        Empat lantai buat segala suasana—dari ruang kerja, karaoke,
+        sampai rooftop indoor &amp; outdoor di lantai 4. Ngopi pagi,
+        meeting siang, makan bareng sore, hingga live music malam.
+        Semua ada, nggak perlu pindah tempat.
       </p>
     </section>
 
@@ -1425,6 +1535,7 @@ a {
           <button class="category-btn active" data-category="all">Semua</button>
           <button class="category-btn" data-category="drinks">Minuman</button>
           <button class="category-btn" data-category="food">Makanan &amp; Camilan</button>
+          <button class="category-btn category-btn-best" data-category="bestseller">★ Best Seller</button>
         </div>
 
         <input
@@ -1507,6 +1618,8 @@ a {
       <span class="eyebrow">MAKIN BETAH</span>
       <h2>Semua sudah <span>tersedia.</span></h2>
       <div class="facility-list">
+        <span>🏢 4 Lantai</span>
+        <span>🌆 Rooftop Indoor &amp; Outdoor</span>
         <span>📶 Wi-Fi</span>
         <span>❄️ Full AC</span>
         <span>🅿️ Free Parkir</span>
@@ -1515,9 +1628,9 @@ a {
       </div>
 
       <div class="live-music">
-        <span class="eyebrow">SETIAP MALAM MINGGU</span>
-        <h3>🎶 Live Music</h3>
-        <p>Malam minggumu jangan sepi. Ngopi sambil dengerin musik langsung.</p>
+        <span class="eyebrow">SETIAP MALAM MINGGU · LT. 4</span>
+        <h3>🎶 Live Music di Rooftop Outdoor</h3>
+        <p>Malam minggumu jangan sepi. Nikmati kopi dan angin malam di rooftop outdoor sambil dengerin musik langsung.</p>
       </div>
     </section>
 
@@ -1533,7 +1646,8 @@ a {
 
         <p>
           SAFTI Coffee and Space bukan cuma tempat makan dan minum.
-          Di sini kopi, hidangan, hiburan, dan ruang kerja ketemu di satu atap.
+          Hadir dalam 4 lantai lengkap dengan rooftop indoor &amp; outdoor,
+          di sini kopi, hidangan, hiburan, dan ruang kerja ketemu di satu atap.
         </p>
 
         <p>
@@ -1562,6 +1676,7 @@ a {
 
       <div class="opening-hours">
         <strong>JAM BUKA</strong>
+        <div class="store-status store-status-contact" id="contact-status" aria-live="polite"></div>
         <p>Senin – Jumat: 08.30 – 23.00</p>
         <p>Sabtu: 08.30 – 00.00</p>
         <p>Minggu: 08.30 – 23.00</p>
@@ -1634,12 +1749,39 @@ a {
         <strong id="order-total">Rp0</strong>
       </div>
 
-      <label class="order-note-label" for="order-note">Catatan tambahan (opsional)</label>
+      <div class="order-meta-grid">
+        <div>
+          <label class="order-note-label" for="order-name">Atas nama</label>
+          <input
+            type="text"
+            id="order-name"
+            class="order-note-input"
+            placeholder="Masukkan nama..."
+            autocomplete="name"
+          >
+        </div>
+        <div>
+          <label class="order-note-label" for="order-floor">Lantai / area (opsional)</label>
+          <select id="order-floor" class="order-note-input">
+            <option value="">Pilih area...</option>
+            <option value="Lantai 1">Lantai 1</option>
+            <option value="Lantai 2 - Balkon">Lantai 2 — Balkon</option>
+            <option value="Lantai 3">Lantai 3</option>
+            <option value="Lantai 4 - Rooftop Indoor">Lt. 4 — Rooftop Indoor</option>
+            <option value="Lantai 4 - Rooftop Outdoor">Lt. 4 — Rooftop Outdoor</option>
+            <option value="VIP Room / Karaoke Room">VIP Room / Karaoke Room</option>
+            <option value="Co-working Space (CWS)">Co-working Space (CWS)</option>
+            <option value="Takeaway">Takeaway</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="order-note-label order-note-spaced" for="order-note">Catatan tambahan (opsional)</label>
       <textarea
         id="order-note"
         class="order-note-input"
         rows="2"
-        placeholder="Contoh: less sugar, takeaway, atau atas nama..."
+        placeholder="Contoh: less sugar, tidak pedas, atau nomor meja..."
       ></textarea>
 
       <div class="order-actions">
@@ -1682,9 +1824,9 @@ const ADMIN_WA = "6289508371086";
 const menus = [
 
   // SIGNATURE
-  {name:"Arjuna",group:"Signature",cat:"drinks",price:28,desc:"Strong Espresso, Creamer & Milk"},
-  {name:"Srikandi",group:"Signature",cat:"drinks",price:28,desc:"Soft Espresso, Creamer & Milk"},
-  {name:"Rama",group:"Signature",cat:"drinks",price:28,desc:"Espresso, Milk, Creamer & Palm Sugar"},
+  {name:"Arjuna",group:"Signature",cat:"drinks",price:28,desc:"Strong Espresso, Creamer & Milk",bestSeller:true},
+  {name:"Srikandi",group:"Signature",cat:"drinks",price:28,desc:"Soft Espresso, Creamer & Milk",bestSeller:true},
+  {name:"Rama",group:"Signature",cat:"drinks",price:28,desc:"Espresso, Milk, Creamer & Palm Sugar",bestSeller:true},
 
   // FLAVOUR COFFEE
   {name:"Caramel Latte",group:"Flavour Coffee",cat:"drinks",hot:25,ice:28},
@@ -1737,17 +1879,17 @@ const menus = [
 
   // BITES
   {name:"Super Wings",group:"Bites",cat:"food",price:30},
-  {name:"Tahu Cabe Garam",group:"Bites",cat:"food",price:24},
+  {name:"Tahu Cabe Garam",group:"Bites",cat:"food",price:24,bestSeller:true},
   {name:"French Fries",group:"Bites",cat:"food",price:24},
   {name:"Potato Wedges",group:"Bites",cat:"food",price:24},
-  {name:"Cireng Rujak",group:"Bites",cat:"food",price:22},
+  {name:"Cireng Rujak",group:"Bites",cat:"food",price:22,bestSeller:true},
   {name:"Mozarella Stick",group:"Bites",cat:"food",price:28},
-  {name:"Mix Platter",group:"Bites",cat:"food",price:35},
+  {name:"Mix Platter",group:"Bites",cat:"food",price:35,bestSeller:true},
   {name:"Crispy Enoki",group:"Bites",cat:"food",price:24},
   {name:"Pempek Campur",group:"Bites",cat:"food",price:33},
 
   // DESSERT
-  {name:"Croissant Choco",group:"Dessert",cat:"food",price:35},
+  {name:"Croissant Choco",group:"Dessert",cat:"food",price:35,bestSeller:true},
   {name:"Croissant Matcha",group:"Dessert",cat:"food",price:35},
   {name:"Croissant Beef",group:"Dessert",cat:"food",price:45},
   {name:"Pancake Strawberry",group:"Dessert",cat:"food",price:30},
@@ -1761,12 +1903,12 @@ const menus = [
   {name:"Tongseng Beef",group:"Soup",cat:"food",price:39},
 
   // SWEET APPETIZER
-  {name:"Toast Choco",group:"Sweet Appetizer",cat:"food",price:24},
-  {name:"Toast Cheese",group:"Sweet Appetizer",cat:"food",price:26},
-  {name:"Toast Choco Cheese",group:"Sweet Appetizer",cat:"food",price:28},
-  {name:"Banana Choco",group:"Sweet Appetizer",cat:"food",price:24},
-  {name:"Banana Cheese",group:"Sweet Appetizer",cat:"food",price:26},
-  {name:"Banana Choco Cheese",group:"Sweet Appetizer",cat:"food",price:28},
+  {name:"Toast Choco",group:"Sweet Appetizer",cat:"food",price:24,bestSeller:true},
+  {name:"Toast Cheese",group:"Sweet Appetizer",cat:"food",price:26,bestSeller:true},
+  {name:"Toast Choco Cheese",group:"Sweet Appetizer",cat:"food",price:28,bestSeller:true},
+  {name:"Banana Choco",group:"Sweet Appetizer",cat:"food",price:24,bestSeller:true},
+  {name:"Banana Cheese",group:"Sweet Appetizer",cat:"food",price:26,bestSeller:true},
+  {name:"Banana Choco Cheese",group:"Sweet Appetizer",cat:"food",price:28,bestSeller:true},
   {name:"Singkong Thailand",group:"Sweet Appetizer",cat:"food",price:24},
   {name:"Kue Cubit",group:"Sweet Appetizer",cat:"food",price:22},
 
@@ -2012,7 +2154,11 @@ function buildOrderWhatsAppUrl() {
     it => `• ${it.qty}× ${it.name} — ${formatPrice(it.price * it.qty)}`
   );
   const total = orderItems.reduce((sum, it) => sum + it.price * it.qty, 0);
+  const nameEl = document.getElementById("order-name");
+  const floorEl = document.getElementById("order-floor");
   const noteEl = document.getElementById("order-note");
+  const customerName = nameEl ? nameEl.value.trim() : "";
+  const floorText = floorEl ? floorEl.value.trim() : "";
   const noteText = noteEl ? noteEl.value.trim() : "";
 
   let message =
@@ -2020,6 +2166,12 @@ function buildOrderWhatsAppUrl() {
     lines.join("\n") +
     `\n\nTotal: ${formatPrice(total)} (sudah termasuk pajak)`;
 
+  if (customerName) {
+    message += `\nAtas nama: ${customerName}`;
+  }
+  if (floorText) {
+    message += `\nLantai / area: ${floorText}`;
+  }
   if (noteText) {
     message += `\nCatatan: ${noteText}`;
   }
@@ -2128,12 +2280,13 @@ function renderMenu() {
 
     const matchCategory =
       activeCategory === "all" ||
-      item.cat === activeCategory;
+      (activeCategory === "bestseller" ? Boolean(item.bestSeller) : item.cat === activeCategory);
 
     const matchSearch =
       item.name.toLowerCase().includes(keyword) ||
       item.group.toLowerCase().includes(keyword) ||
-      (item.desc || "").toLowerCase().includes(keyword);
+      (item.desc || "").toLowerCase().includes(keyword) ||
+      (item.bestSeller && "best seller favorit".includes(keyword));
 
     return matchCategory && matchSearch;
   });
@@ -2178,7 +2331,7 @@ function renderMenu() {
     groupItems.forEach(item => {
 
       const card = document.createElement("article");
-      card.className = "menu-card";
+      card.className = item.group === "Signature" ? "menu-card signature-card" : "menu-card";
 
       const name = document.createElement("h4");
       name.textContent = item.name;
@@ -2229,6 +2382,12 @@ function renderMenu() {
         appendPriceRow("", item.price);
       }
 
+      if (item.bestSeller) {
+        const badge = document.createElement("span");
+        badge.className = "best-seller-badge";
+        badge.textContent = "★ Best Seller";
+        card.append(badge);
+      }
       card.append(name);
       if (item.desc) card.append(description);
       card.append(prices);
@@ -2245,7 +2404,7 @@ function renderMenu() {
       heading.setAttribute("aria-expanded", String(open));
     };
 
-    setOpen(keyword !== "" || index === 0);
+    setOpen(keyword !== "" || activeCategory === "bestseller" || index === 0);
 
     heading.addEventListener("click", () => setOpen(grid.hidden));
     heading.addEventListener("keydown", event => {
@@ -2506,10 +2665,13 @@ document.getElementById("order-clear")?.addEventListener("click", () => {
   clearOrder();
   closeOrderModal();
 });
-orderNoteInput?.addEventListener("input", () => {
+const updateOrderSendHref = () => {
   const sendEl = document.getElementById("order-send");
   if (sendEl) sendEl.href = buildOrderWhatsAppUrl();
-});
+};
+orderNoteInput?.addEventListener("input", updateOrderSendHref);
+document.getElementById("order-name")?.addEventListener("input", updateOrderSendHref);
+document.getElementById("order-floor")?.addEventListener("change", updateOrderSendHref);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeOrderModal();
 });
@@ -2543,6 +2705,54 @@ if ("IntersectionObserver" in window) {
 
 }
 
+
+/* =========================================
+   13. STATUS BUKA / TUTUP OTOMATIS (WIB)
+========================================= */
+
+function updateStoreStatus() {
+  const els = [
+    document.getElementById("hero-status"),
+    document.getElementById("contact-status")
+  ].filter(Boolean);
+
+  if (els.length === 0) return;
+
+  // Hitung waktu saat ini di zona waktu WIB (Asia/Jakarta, UTC+7)
+  const now = new Date();
+  const wibParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Jakarta",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).formatToParts(now);
+
+  const getPart = type => (wibParts.find(p => p.type === type) || {}).value || "";
+  const day = getPart("weekday"); // Mon, Tue, Wed, Thu, Fri, Sat, Sun
+  const hour = Number(getPart("hour")) % 24;
+  const minute = Number(getPart("minute"));
+  const mins = hour * 60 + minute;
+
+  const openMins = 8 * 60 + 30; // 08.30
+  const isSaturday = day === "Sat";
+  const closeMins = isSaturday ? 24 * 60 : 23 * 60; // Sabtu 00.00, lainnya 23.00
+  const closeLabel = isSaturday ? "00.00" : "23.00";
+
+  const isOpen = mins >= openMins && mins < closeMins;
+  const label = isOpen
+    ? `Buka Sekarang · Tutup ${closeLabel} WIB`
+    : "Tutup Sekarang · Buka 08.30 WIB";
+
+  els.forEach(el => {
+    el.classList.toggle("is-open", isOpen);
+    el.classList.toggle("is-closed", !isOpen);
+    el.innerHTML = `<span class="status-dot"></span><span>${label}</span>`;
+  });
+}
+
+updateStoreStatus();
+setInterval(updateStoreStatus, 60000);
   </script>
 
 </body>

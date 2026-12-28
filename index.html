@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d27">
+  <meta name="description" content="SAFTI Coffee and Space - Coffee, Dining, Buffet, Karaoke and Co-working Space in Cirebon.">
+
+  <title>SAFTI — Coffee & Space</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="#" class="brand">
+      <span class="brand-name">SAFTI</span>
+      <span class="brand-sub">COFFEE AND SPACE</span>
+    </a>
+
+    <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">
+      ☰
+    </button>
+
+    <nav id="nav-links">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#services">Our Space</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-cta">Contact Us ↗</a>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">WELCOME TO SAFTI</span>
+
+        <h1>
+          More than<br>
+          just a <span>coffee.</span>
+        </h1>
+
+        <p>
+          A place to enjoy good coffee, delicious meals,
+          meaningful conversations, and memorable moments.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">Explore Menu ↗</a>
+          <a href="#services" class="btn btn-outline">Discover Our Space</a>
+        </div>
+
+        <div class="hero-location">
+          <span>●</span> Soho Patra Park, Cirebon
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="hero-image-overlay"></div>
+        <div class="hero-caption">
+          <span>BREWING JOY</span>
+          <h3>Good food. Good mood.</h3>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- INTRO -->
+
+    <section class="intro">
+      <span class="eyebrow">THE SAFTI EXPERIENCE</span>
+      <h2>One destination,<br><span>endless possibilities.</span></h2>
+      <p>
+        From your morning coffee to your next meeting,
+        from casual dining to a fun karaoke night.
+        Everything you need, all in one place.
+      </p>
+    </section>
+
+
+    <!-- MENU -->
+
+    <section class="menu-section section" id="menu">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">FRESHLY MADE FOR YOU</span>
+          <h2>Explore Our <span>Menu</span></h2>
+          <p>Find your next favorite from our selection.</p>
+        </div>
+
+        <span class="item-counter" id="menu-count">0 ITEMS</span>
+      </div>
+
+      <div class="menu-controls">
+        <div class="category-tabs">
+          <button class="category-btn active" data-category="all">All</button>
+          <button class="category-btn" data-category="drinks">Beverages</button>
+          <button class="category-btn" data-category="food">Meals & Bites</button>
+        </div>
+
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search menu..."
+          aria-label="Search menu"
+        >
+      </div>
+
+      <div id="menu-container"></div>
+
+      <p id="empty-message" hidden>
+        Menu tidak ditemukan.
+      </p>
+
+    </section>
+
+
+    <!-- SERVICES -->
+
+    <section class="services-section section" id="services">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">MORE TO EXPERIENCE</span>
+          <h2>Find Your <span>Space.</span></h2>
+          <p>Discover more ways to enjoy your time at SAFTI.</p>
+        </div>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card buffet-card">
+          <img class="service-poster" src="assets/buffet.jpg" alt="Buffet Packages">
+          <div class="service-content">
+            <span class="service-number">01 / DINING</span>
+            <h3>Buffet Packages</h3>
+            <p>
+              A delicious selection of meals for your
+              gatherings and special occasions.
+            </p>
+            <span class="starting-price">Starting from Rp45.000 / pax</span>
+            <button class="text-button" data-open="buffet">Explore Packages ↗</button>
+          </div>
+        </article>
+
+        <article class="service-card karaoke-card">
+          <img class="service-poster" src="assets/karaoke.png" alt="Paket Karaoke &amp; Lounge">
+          <div class="service-content">
+            <span class="service-number">02 / ENTERTAINMENT</span>
+            <h3>Karaoke & Lounge</h3>
+            <p>
+              Sing your favorite songs and create
+              unforgettable moments with friends.
+            </p>
+            <span class="starting-price">Starting from Rp150.000</span>
+            <button class="text-button" data-open="karaoke">Explore Rooms ↗</button>
+          </div>
+        </article>
+
+        <article class="service-card coworking-card">
+          <img class="service-poster" src="assets/coworking.jpg" alt="Co-working Space">
+          <div class="service-content">
+            <span class="service-number">03 / WORKSPACE</span>
+            <h3>Co-working Space</h3>
+            <p>
+              A comfortable environment for working,
+              collaborating, and sharing ideas.
+            </p>
+            <span class="starting-price">Starting from Rp400.000</span>
+            <button class="text-button" data-open="coworking">Explore Workspace ↗</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about-section section" id="about">
+      <div class="about-image"></div>
+
+      <div class="about-content">
+        <span class="eyebrow">ABOUT SAFTI</span>
+        <h2>Brewing joy &<br><span>good meal at one time.</span></h2>
+
+        <p>
+          SAFTI Coffee and Space is more than just a place
+          to eat and drink. We bring together coffee,
+          dining, entertainment, and workspace in one
+          comfortable destination.
+        </p>
+
+        <p>
+          Whether you're here to relax, meet friends,
+          celebrate, or get things done, there's always
+          a space for you.
+        </p>
+
+        <a href="#contact" class="btn btn-primary">Get in Touch ↗</a>
+      </div>
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact-section" id="contact">
+      <span class="eyebrow">LET'S CONNECT</span>
+      <h2>Your next experience<br>starts <span>here.</span></h2>
+      <p>Need information or want to make a reservation?</p>
+
+      <button class="btn btn-light" id="contact-admin">
+        Contact Our Admin ↗
+      </button>
+
+      <div class="contact-address">
+        Soho Patra Park, Blok E1, Cirebon
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- MODAL -->
+
+  <div class="modal" id="service-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-close"></div>
+
+    <div class="modal-box">
+      <button class="modal-x" id="modal-x" aria-label="Close">×</button>
+
+      <span class="eyebrow" id="modal-eyebrow">SAFTI EXPERIENCE</span>
+      <h2 id="modal-title">Service Details</h2>
+      <div id="modal-content"></div>
+
+      <button class="btn btn-primary modal-book" id="modal-book">
+        Reserve via WhatsApp ↗
+      </button>
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+    <a href="#" class="brand">
+      <span class="brand-name">SAFTI</span>
+      <span class="brand-sub">COFFEE AND SPACE</span>
+    </a>
+
+    <p>Brewing joy & good meal at one time.</p>
+    <p class="copyright">© 2026 SAFTI Coffee and Space. All rights reserved.</p>
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -887,3 +887,46 @@ a {
   .menu-description { font-size: 11px; }
   .price-tag { font-size: 13px; }
 }
+
+/* JAM BUKA & LINK */
+.opening-hours { margin-top: 40px; font-size: 13px; line-height: 2; color: #e5e9e3; }
+.opening-hours strong { display: block; color: var(--gold); font-size: 10px; letter-spacing: 3px; margin-bottom: 8px; }
+.contact-address { margin-top: 24px; }
+.contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.contact-links a { padding: 11px 20px; border: 1px solid #718276; border-radius: 999px; font-size: 12px; font-weight: 700; }
+
+/* FASILITAS & LIVE MUSIC */
+.facility-section { text-align: center; }
+.facility-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 48px); font-weight: 500; }
+.facility-section h2 span { color: var(--green-light); }
+.facility-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 30px 0 40px; }
+.facility-list span { padding: 12px 18px; background: white; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 600; }
+.live-music { max-width: 560px; margin: auto; padding: 36px 24px; background: var(--green); color: white; border-radius: 14px; }
+.live-music .eyebrow { margin-bottom: 12px; }
+.live-music h3 { font-family: 'Playfair Display', serif; font-size: 30px; }
+.live-music p { margin-top: 12px; font-size: 13px; line-height: 1.8; color: #c3cec4; }
+
+/* MENU LIPAT & TOMBOL KE ATAS */
+.menu-group { margin-bottom: 10px; }
+.group-header { margin-bottom: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.group-header h3 { font-size: 18px; }
+.group-header::after { content: "＋"; font-size: 16px; color: var(--green-light); }
+.group-header[aria-expanded="true"]::after { content: "－"; }
+.menu-grid { margin: 12px 0 24px; }
+.menu-grid[hidden] { display: none; }
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 90; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--gold); color: var(--green); font-size: 20px; font-weight: 800; box-shadow: 0 6px 16px #0000002e; }
+
+/* ANIMASI BUKA MENU */
+.menu-grid:not([hidden]) .menu-card { animation: menu-in .35s ease backwards; }
+.menu-grid .menu-card:nth-child(2) { animation-delay: .05s; }
+.menu-grid .menu-card:nth-child(3) { animation-delay: .1s; }
+.menu-grid .menu-card:nth-child(4) { animation-delay: .15s; }
+.menu-grid .menu-card:nth-child(5) { animation-delay: .2s; }
+.menu-grid .menu-card:nth-child(n+6) { animation-delay: .25s; }
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .menu-grid .menu-card { animation-delay: 0s !important; }
+}

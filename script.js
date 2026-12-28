@@ -396,6 +396,25 @@ function renderMenu() {
 
     });
 
+    // Kategori bisa dibuka-tutup. Saat mencari, semua terbuka.
+    heading.tabIndex = 0;
+    heading.setAttribute("role", "button");
+
+    const setOpen = open => {
+      grid.hidden = !open;
+      heading.setAttribute("aria-expanded", String(open));
+    };
+
+    setOpen(keyword !== "");
+
+    heading.addEventListener("click", () => setOpen(grid.hidden));
+    heading.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        setOpen(grid.hidden);
+      }
+    });
+
     section.append(heading, grid);
     container.appendChild(section);
 

@@ -1,20 +1,38 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172d27">
+  <meta name="theme-color" content="#172d27" id="theme-color-meta">
   <meta name="description" content="SAFTI Coffee and Space - Coffee, Dining, Buffet, Karaoke and Co-working Space in Cirebon.">
 
   <title>SAFTI — Coffee & Space</title>
 
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SAFTI — Coffee & Space">
+  <meta property="og:description" content="Coffee, Dining, Buffet, Karaoke & Co-working Space 4 lantai di Soho Patra Park, Cirebon. Lengkap dengan rooftop indoor & outdoor serta live music setiap malam minggu.">
+  <meta property="og:image" content="assets/about.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SAFTI — Coffee & Space">
+  <meta name="twitter:description" content="Coffee, Dining, Buffet, Karaoke & Co-working Space 4 lantai di Soho Patra Park, Cirebon.">
+  <meta name="twitter:image" content="assets/about.jpg">
+
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
   <link rel="icon" type="image/jpeg" href="assets/about.jpg">
   <link rel="apple-touch-icon" href="assets/about.jpg">
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem("safti_theme_v1") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
   <style>
 :root {
   --green: #172d27;
@@ -44,7 +62,7 @@ body {
   color: var(--text);
 }
 
-button, input {
+button, input, select, textarea {
   font: inherit;
 }
 
@@ -100,11 +118,23 @@ a {
 }
 
 .navbar nav a {
-  transition: color .2s;
+  transition: color .2s, border-color .2s;
+  position: relative;
 }
 
-.navbar nav a:hover {
+.navbar nav a:hover,
+.navbar nav a.active {
   color: var(--gold);
+}
+
+.navbar nav a.active:not(.nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1.5px;
+  background: var(--gold);
 }
 
 .nav-cta {
@@ -114,8 +144,10 @@ a {
   transition: border-color .2s, color .2s;
 }
 
-.nav-cta:hover {
+.nav-cta:hover,
+.nav-cta.active {
   border-color: var(--gold);
+  color: var(--gold);
 }
 
 .mobile-menu {
@@ -320,9 +352,17 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
+  position: sticky;
+  top: 82px;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .category-tabs {
@@ -357,6 +397,7 @@ a {
   max-width: 100%;
   border-radius: 999px;
   font-size: 12px;
+  background: white;
 }
 
 #search-input:focus {
@@ -555,10 +596,13 @@ a {
   color: var(--gold);
 }
 
-/* FASILITAS & LIVE MUSIC */
+/* FASILITAS, FLOOR GUIDE & LIVE MUSIC */
 
 .facility-section {
   text-align: center;
+  background: #efece1;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .facility-section h2 {
@@ -582,6 +626,50 @@ a {
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
+}
+
+.floor-guide {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 1040px;
+  margin: 0 auto 38px;
+  text-align: left;
+}
+
+.floor-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 18px;
+  transition: transform .2s, border-color .2s;
+}
+
+.floor-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.floor-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.floor-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+
+.floor-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
 }
 
 .live-music {
@@ -727,6 +815,7 @@ a {
   inset: 0;
   background: #07140fbd;
   backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
 .modal-box {
@@ -932,7 +1021,8 @@ a {
   }
 
   .service-grid,
-  .menu-grid {
+  .menu-grid,
+  .floor-guide {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -965,10 +1055,15 @@ a {
     align-items: stretch;
     padding: 20px 6% 30px;
     gap: 22px;
+    box-shadow: 0 12px 24px #00000033;
   }
 
   .navbar nav.open {
     display: flex;
+  }
+
+  .navbar nav a.active:not(.nav-cta)::after {
+    display: none;
   }
 
   .nav-cta {
@@ -1011,6 +1106,21 @@ a {
 
   .menu-controls {
     align-items: stretch;
+    top: 72px;
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .category-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .category-btn {
+    white-space: nowrap;
+    padding: 9px 14px;
   }
 
   #search-input {
@@ -1043,7 +1153,8 @@ a {
     font-size: 13px;
   }
 
-  .service-grid {
+  .service-grid,
+  .floor-guide {
     grid-template-columns: 1fr;
   }
 
@@ -1335,12 +1446,6 @@ a {
 
 /* PENYEMPURNAAN TEMA & STATUS BUKA */
 
-.facility-section {
-  background: #efece1;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
 .signature-card {
   border-top: 3px solid var(--gold);
   background: linear-gradient(180deg, #fbf7ec 0%, #fdfdfb 100%);
@@ -1439,10 +1544,1963 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* PARALLAX SCROLLING */
+
+.hero-image {
+  overflow: hidden;
+  background-position: center calc(50% + var(--parallax-hero, 0px));
+  background-size: 100% auto;
+  will-change: background-position;
+}
+
+.hero-caption {
+  transform: translate3d(0, var(--parallax-caption, 0px), 0);
+  will-change: transform;
+}
+
+.about-image {
+  overflow: hidden;
+  background-position: center calc(50% + var(--parallax-about, 0px));
+  background-size: 112%;
+  will-change: background-position;
+}
+
+@media (max-width: 900px) {
+  .hero-image,
+  .about-image {
+    background-size: cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image,
+  .about-image,
+  .hero-caption {
+    --parallax-hero: 0px !important;
+    --parallax-caption: 0px !important;
+    --parallax-about: 0px !important;
+    transform: none !important;
+  }
+}
+
+.contact-map {
+  max-width: 680px;
+  margin: 26px auto 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #ffffff26;
+  box-shadow: 0 12px 28px #0000002e;
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 0;
+}
+
+.btn-copy {
+  background: transparent;
+  border: 1px solid var(--green);
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.btn-copy:hover {
+  background: var(--green);
+  color: white;
+}
+
+.sauce-select {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.sauce-select:focus {
+  border-color: var(--green-light);
+}
+
+/* =========================================
+   BANNER PENGUMUMAN ATAS
+========================================= */
+
+.announcement-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 9px 44px 9px 16px;
+  background: var(--gold);
+  color: #172d27;
+  font-size: 12px;
+  font-weight: 600;
+  position: relative;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.announcement-bar[hidden] {
+  display: none;
+}
+
+.announcement-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.announcement-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.announcement-link[hidden] {
+  display: none;
+}
+
+.announcement-close {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: #172d2718;
+  color: #172d27;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s;
+}
+
+.announcement-close:hover {
+  background: #172d2730;
+}
+
+/* =========================================
+   NAV RIGHT & TOMBOL MODE GELAP
+========================================= */
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #9caa9e66;
+  background: transparent;
+  color: #e5e9e3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s, transform .1s;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.theme-toggle:active {
+  transform: scale(.92);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+/* =========================================
+   HEADER META MENU & SHARE MINI
+========================================= */
+
+.heading-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.heading-meta .item-counter {
+  padding-bottom: 0;
+}
+
+.mini-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+  white-space: nowrap;
+}
+
+.mini-share-btn:hover {
+  border-color: var(--green-light);
+  color: var(--green-light);
+}
+
+/* =========================================
+   BAR ULANGI PESANAN TERAKHIR
+========================================= */
+
+.repeat-order-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  border: 1px solid #dfcfa6;
+  border-radius: 12px;
+  background: #fbf7ec;
+}
+
+.repeat-order-bar[hidden] {
+  display: none;
+}
+
+.repeat-order-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.repeat-order-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #172d27;
+}
+
+.repeat-order-preview {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.repeat-order-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.repeat-order-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .1s, opacity .2s;
+}
+
+.repeat-order-btn:hover {
+  opacity: .9;
+}
+
+.repeat-order-btn:active {
+  transform: scale(.94);
+}
+
+.repeat-order-dismiss {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #dfcfa6;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.repeat-order-dismiss:hover {
+  color: var(--text);
+  border-color: var(--gold);
+}
+
+/* =========================================
+   TOMBOL BUKA SEMUA & CHIP LOMPAT KATEGORI
+========================================= */
+
+.menu-quick-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.menu-quick-bar[hidden] {
+  display: none;
+}
+
+.toggle-all-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.toggle-all-btn:hover {
+  background: var(--green);
+  color: white;
+}
+
+.group-chips {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.group-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.group-chip {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fdfdfb;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+}
+
+.group-chip:hover,
+.group-chip.active {
+  border-color: var(--gold);
+  background: #f5ecd7;
+  color: #172d27;
+}
+
+/* =========================================
+   UPSELL ADDITIONAL DI MODAL PESANAN
+========================================= */
+
+.order-upsell {
+  padding: 14px 0 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.order-upsell[hidden] {
+  display: none;
+}
+
+.order-upsell-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--green-light);
+  letter-spacing: 0.3px;
+  margin-bottom: 9px;
+}
+
+.order-upsell-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.upsell-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid #dfcfa6;
+  border-radius: 999px;
+  background: #fbf7ec;
+  color: #172d27;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s, transform .1s;
+}
+
+.upsell-pill:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #172d27;
+}
+
+.upsell-pill.is-added {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--gold);
+}
+
+.upsell-pill:active {
+  transform: scale(.94);
+}
+
+.upsell-price {
+  font-weight: 500;
+  opacity: .85;
+}
+
+/* =========================================
+   STATUS SEGERA TUTUP / LAST ORDER
+========================================= */
+
+.store-status.is-closing {
+  border-color: #fbbf2466;
+  background: #fbbf241a;
+  color: #fde68a;
+}
+
+.store-status.is-closing .status-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 0 3px #fbbf2433;
+}
+
+/* =========================================
+   TOMBOL ULASAN GOOGLE & BAGIKAN MENU
+========================================= */
+
+.contact-links button.contact-link-btn {
+  padding: 11px 20px;
+  border: 1px solid #718276;
+  border-radius: 999px;
+  background: transparent;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, transform .2s;
+}
+
+.contact-links button.contact-link-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.contact-links button.contact-link-btn:active {
+  transform: scale(.93);
+}
+
+.contact-links a.contact-link-review {
+  border-color: #c5a76c99;
+  color: var(--gold);
+}
+
+.contact-links a.contact-link-review:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #172d27;
+}
+
+@media(max-width: 650px) {
+  .nav-right {
+    gap: 10px;
+  }
+
+  .heading-meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .repeat-order-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .repeat-order-actions {
+    justify-content: space-between;
+  }
+
+  .repeat-order-btn {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   MODE GELAP (HIJAU - EMAS)
+========================================= */
+
+:root[data-theme="dark"] {
+  --green: #142a24;
+  --green-light: #e0c182;
+  --cream: #0f1f1a;
+  --white: #162922;
+  --text: #eef1e9;
+  --muted: #a6b5aa;
+  --line: #294439;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] body {
+  background: var(--cream);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .navbar {
+  background: #0c1915;
+  border-bottom: 1px solid #1e352d;
+}
+
+:root[data-theme="dark"] .hero {
+  background: #0c1915;
+}
+
+:root[data-theme="dark"] .intro h2 span,
+:root[data-theme="dark"] .section-heading h2 span,
+:root[data-theme="dark"] .about-content h2 span,
+:root[data-theme="dark"] .facility-section h2 span {
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .menu-section,
+:root[data-theme="dark"] .about-section {
+  background: #13251f;
+}
+
+:root[data-theme="dark"] .menu-controls {
+  background: rgba(19, 37, 31, 0.96);
+}
+
+:root[data-theme="dark"] .category-btn {
+  color: #b7c5ba;
+  border-color: #2d4a3f;
+}
+
+:root[data-theme="dark"] .category-btn.active,
+:root[data-theme="dark"] .category-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0f1f1a;
+}
+
+:root[data-theme="dark"] .category-btn-best {
+  border-color: #776236;
+  color: #e6c989;
+}
+
+:root[data-theme="dark"] #search-input,
+:root[data-theme="dark"] .sauce-select,
+:root[data-theme="dark"] .order-note-input {
+  background: #0f1f1a;
+  color: var(--text);
+  border-color: #2d4a3f;
+}
+
+:root[data-theme="dark"] #search-input::placeholder,
+:root[data-theme="dark"] .order-note-input::placeholder {
+  color: #7e8f83;
+}
+
+:root[data-theme="dark"] #search-input:focus,
+:root[data-theme="dark"] .sauce-select:focus,
+:root[data-theme="dark"] .order-note-input:focus {
+  border-color: var(--gold);
+}
+
+:root[data-theme="dark"] .group-header {
+  background: #183028;
+  border-color: #294439;
+}
+
+:root[data-theme="dark"] .group-header:hover {
+  border-color: #c5a76c77;
+}
+
+:root[data-theme="dark"] .group-header h3 {
+  color: #f3efe2;
+}
+
+:root[data-theme="dark"] .menu-card {
+  background: #183028;
+  border-color: #294439;
+}
+
+:root[data-theme="dark"] .menu-card:hover {
+  border-color: #c5a76c77;
+}
+
+:root[data-theme="dark"] .signature-card {
+  border-top: 3px solid var(--gold);
+  background: linear-gradient(180deg, #243326 0%, #183028 100%);
+}
+
+:root[data-theme="dark"] .signature-card h4 {
+  color: #f3e4be;
+}
+
+:root[data-theme="dark"] .best-seller-badge {
+  background: #3b311c;
+  border-color: #6b562e;
+  color: #e9ca85;
+}
+
+:root[data-theme="dark"] .add-btn {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .add-btn:hover,
+:root[data-theme="dark"] .add-btn.in-cart {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0f1f1a;
+}
+
+:root[data-theme="dark"] .toggle-all-btn {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .toggle-all-btn:hover {
+  background: var(--gold);
+  color: #0f1f1a;
+}
+
+:root[data-theme="dark"] .group-chip {
+  background: #183028;
+  border-color: #294439;
+  color: #b7c5ba;
+}
+
+:root[data-theme="dark"] .group-chip:hover,
+:root[data-theme="dark"] .group-chip.active {
+  background: #3b311c;
+  border-color: var(--gold);
+  color: #f3e4be;
+}
+
+:root[data-theme="dark"] .repeat-order-bar {
+  background: #232f23;
+  border-color: #63512c;
+}
+
+:root[data-theme="dark"] .repeat-order-title {
+  color: #f3e4be;
+}
+
+:root[data-theme="dark"] .repeat-order-btn {
+  background: var(--gold);
+  color: #0f1f1a;
+}
+
+:root[data-theme="dark"] .repeat-order-dismiss {
+  border-color: #63512c;
+  color: #d6c59c;
+}
+
+:root[data-theme="dark"] .mini-share-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .services-section {
+  background: #0f1f1a;
+}
+
+:root[data-theme="dark"] .service-card {
+  background: #183028;
+  border-color: #294439;
+  box-shadow: 0 8px 24px #00000044;
+}
+
+:root[data-theme="dark"] .service-card:hover {
+  box-shadow: 0 15px 35px #00000055;
+}
+
+:root[data-theme="dark"] .text-button {
+  background: var(--gold);
+  color: #0f1f1a;
+}
+
+:root[data-theme="dark"] .text-button:hover {
+  color: #0f1f1a;
+  background: #d7bb82;
+}
+
+:root[data-theme="dark"] .facility-section {
+  background: #13251f;
+  border-color: #243d33;
+}
+
+:root[data-theme="dark"] .facility-list span,
+:root[data-theme="dark"] .floor-card {
+  background: #183028;
+  border-color: #294439;
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .floor-card h4 {
+  color: #f3efe2;
+}
+
+:root[data-theme="dark"] .live-music {
+  background: #0c1915;
+  border: 1px solid #2b473b;
+}
+
+:root[data-theme="dark"] .contact-section {
+  background: #0c1915;
+}
+
+:root[data-theme="dark"] .modal-box {
+  background: #142821;
+  color: var(--text);
+  border: 1px solid #294439;
+}
+
+:root[data-theme="dark"] .modal-x {
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .qty-btn {
+  background: #0f1f1a;
+  border-color: #2d4a3f;
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .qty-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0f1f1a;
+}
+
+:root[data-theme="dark"] .upsell-pill {
+  background: #232f23;
+  border-color: #63512c;
+  color: #f3e4be;
+}
+
+:root[data-theme="dark"] .upsell-pill:hover,
+:root[data-theme="dark"] .upsell-pill.is-added {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0f1f1a;
+}
+
+:root[data-theme="dark"] .btn-copy {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .btn-copy:hover {
+  background: var(--gold);
+  color: #0f1f1a;
+}
+
+:root[data-theme="dark"] .btn-clear {
+  border-color: #2f4e42;
+  color: #b5c3b8;
+}
+
+:root[data-theme="dark"] .btn-clear:hover {
+  border-color: #c5a76c77;
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .order-fab {
+  background: #1c382f;
+  border: 1px solid #c5a76c66;
+}
+
+:root[data-theme="dark"] .order-fab:hover {
+  background: #25483d;
+}
+
+:root[data-theme="dark"] .footer {
+  background: #08120f;
+}
+
+@media(max-width: 650px) {
+  :root[data-theme="dark"] .navbar nav {
+    background: #0c1915;
+    border-top: 1px solid #1e352d;
+  }
+}
+
+/* =========================================
+   KELOMPOK MINUMAN VS MAKANAN DI MODAL PESANAN
+========================================= */
+
+.order-category-block {
+  margin-top: 10px;
+}
+
+.order-category-block:first-child {
+  margin-top: 0;
+}
+
+.order-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 2px;
+  border-radius: 10px;
+  background: #efece1;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.order-category-header strong {
+  color: var(--green-light);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.order-category-block .order-item:first-of-type {
+  border-top: none;
+}
+
+/* =========================================
+   NOTIF TUTUP / SEGERA TUTUP DI MODAL PESANAN
+========================================= */
+
+.order-closed-notice {
+  margin-top: 16px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #e6c6b8;
+  background: #fdf3ee;
+  color: #7c3a22;
+  font-size: 11.5px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.order-closed-notice.is-closing {
+  border-color: #e7cf8e;
+  background: #fcf7e8;
+  color: #6f5214;
+}
+
+.order-closed-notice[hidden] {
+  display: none;
+}
+
+.order-closed-notice + .order-actions {
+  margin-top: 12px;
+}
+
+/* =========================================
+   FAQ ACCORDION
+========================================= */
+
+.faq-section {
+  background: var(--cream);
+  border-top: 1px solid var(--line);
+}
+
+.faq-heading {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 38px;
+}
+
+.faq-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+}
+
+.faq-heading h2 span {
+  color: var(--green-light);
+}
+
+.faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color .2s, box-shadow .2s;
+  overflow: hidden;
+}
+
+.faq-item:hover,
+.faq-item[open] {
+  border-color: var(--gold);
+}
+
+.faq-item[open] {
+  box-shadow: 0 8px 22px #172d270d;
+}
+
+.faq-question {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green);
+  cursor: pointer;
+  line-height: 1.45;
+  transition: color .2s;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::after {
+  content: "＋";
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.faq-item[open] .faq-question::after {
+  content: "－";
+}
+
+.faq-answer {
+  padding: 0 20px 18px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  border-top: 1px solid #f0eee6;
+  padding-top: 14px;
+}
+
+@media(max-width: 650px) {
+  .faq-question {
+    padding: 15px 16px;
+    font-size: 13px;
+  }
+
+  .faq-answer {
+    padding: 12px 16px 15px;
+    font-size: 12.5px;
+  }
+}
+
+/* Dark mode overrides for new components */
+:root[data-theme="dark"] .order-category-header {
+  background: #0f1f1a;
+  border: 1px solid #294439;
+  color: #f3e4be;
+}
+
+:root[data-theme="dark"] .order-category-header strong {
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .order-closed-notice {
+  background: #2f1f1a;
+  border-color: #6b4134;
+  color: #f4c9b8;
+}
+
+:root[data-theme="dark"] .order-closed-notice.is-closing {
+  background: #2d2616;
+  border-color: #6e5928;
+  color: #f3dfa2;
+}
+
+:root[data-theme="dark"] .faq-section {
+  background: #0f1f1a;
+  border-color: #243d33;
+}
+
+:root[data-theme="dark"] .faq-heading h2 span {
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .faq-item {
+  background: #183028;
+  border-color: #294439;
+}
+
+:root[data-theme="dark"] .faq-item:hover,
+:root[data-theme="dark"] .faq-item[open] {
+  border-color: var(--gold);
+}
+
+:root[data-theme="dark"] .faq-item[open] {
+  box-shadow: 0 10px 24px #00000040;
+}
+
+:root[data-theme="dark"] .faq-question {
+  color: #f3efe2;
+}
+
+:root[data-theme="dark"] .faq-answer {
+  color: #b7c5ba;
+  border-top-color: #264035;
+}
+
+/* =========================================
+   20. POLES TEMA EDITORIAL & WARM LOUNGE
+   (Tanpa mengubah palet hijau · krem · emas)
+========================================= */
+
+/* Tekstur paper grain sangat halus */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.032;
+}
+
+:root[data-theme="dark"] body::before {
+  opacity: 0.024;
+}
+
+/* Playfair Display Italic untuk kata kunci editorial */
+.hero h1 span,
+.intro h2 span,
+.section-heading h2 span,
+.about-content h2 span,
+.facility-section h2 span,
+.faq-heading h2 span,
+.contact-section h2 span {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Angka rata vertikal (tabular numerals) */
+.price-tag,
+.starting-price,
+.order-fab-total,
+.order-fab-badge,
+.order-total-row strong,
+.order-category-header strong,
+.qty-value,
+.item-counter,
+.group-size,
+.order-item-info span,
+.upsell-price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin scrollbar senada hijau-emas */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--cream);
+}
+
+:root[data-theme="dark"] html {
+  scrollbar-color: var(--gold) #0c1915;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--green);
+  border-radius: 999px;
+  border: 2px solid var(--cream);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #0f1f1a;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-color: #0f1f1a;
+}
+
+.modal-box {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+/* Transisi halus saat pindah mode terang <-> gelap */
+.theme-transition,
+.theme-transition body,
+.theme-transition header,
+.theme-transition nav,
+.theme-transition section,
+.theme-transition footer,
+.theme-transition .menu-controls,
+.theme-transition .menu-card,
+.theme-transition .group-header,
+.theme-transition .service-card,
+.theme-transition .floor-card,
+.theme-transition .facility-list span,
+.theme-transition .facility-list .facility-link,
+.theme-transition .wifi-card,
+.theme-transition .wifi-item,
+.theme-transition .wifi-pass-row,
+.theme-transition .wifi-copy-btn,
+.theme-transition .faq-item,
+.theme-transition .modal-box,
+.theme-transition .live-music,
+.theme-transition .repeat-order-bar,
+.theme-transition .order-category-header,
+.theme-transition .btn,
+.theme-transition .category-btn,
+.theme-transition .group-chip,
+.theme-transition input,
+.theme-transition select,
+.theme-transition textarea {
+  transition:
+    background-color .35s ease,
+    color .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease !important;
+}
+
+/* Navbar kaca transparan saat di-scroll + garis progres baca */
+.navbar {
+  transition: background-color .25s ease, border-color .25s ease, backdrop-filter .25s ease;
+}
+
+.navbar.is-scrolled {
+  background: rgba(23, 45, 39, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(197, 167, 108, 0.22);
+}
+
+:root[data-theme="dark"] .navbar.is-scrolled {
+  background: rgba(12, 25, 21, 0.88);
+  border-bottom: 1px solid rgba(197, 167, 108, 0.22);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2.5px;
+  background: var(--gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 101;
+}
+
+/* Efek gold sheen pada tombol utama */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  transition: left .65s ease;
+}
+
+.btn-primary:hover::after {
+  left: 150%;
+}
+
+/* Bingkai emas dalam pada Hero & indikator SCROLL vertikal */
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(197, 167, 108, 0.34);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-caption {
+  z-index: 2;
+}
+
+.scroll-indicator {
+  position: absolute;
+  right: 34px;
+  bottom: 34px;
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+  opacity: .9;
+  transition: opacity .2s ease;
+}
+
+.scroll-indicator:hover {
+  opacity: 1;
+}
+
+.scroll-indicator span {
+  writing-mode: vertical-rl;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.scroll-line {
+  display: block;
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(197, 167, 108, 0.95), rgba(197, 167, 108, 0.1));
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .6;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+/* Pita marquee tipis di bawah Hero */
+.marquee-strip {
+  overflow: hidden;
+  background: #10221c;
+  border-top: 1px solid rgba(197, 167, 108, 0.25);
+  border-bottom: 1px solid rgba(197, 167, 108, 0.25);
+  color: var(--gold);
+  padding: 13px 0;
+  user-select: none;
+}
+
+:root[data-theme="dark"] .marquee-strip {
+  background: #08120f;
+  border-color: rgba(197, 167, 108, 0.22);
+}
+
+.marquee-inner {
+  display: flex;
+  width: max-content;
+  animation: saftiMarquee 32s linear infinite;
+}
+
+.marquee-strip:hover .marquee-inner {
+  animation-play-state: paused;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  flex-shrink: 0;
+}
+
+.marquee-track span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 3.2px;
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  font-style: normal;
+  font-size: 9px;
+  opacity: .75;
+}
+
+@keyframes saftiMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Editorial divider (─── ✦ ───) */
+.editorial-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(190px, 55%);
+  margin: 18px auto 0;
+  color: var(--gold);
+}
+
+.editorial-divider span {
+  flex: 1;
+  height: 1px;
+  background: rgba(197, 167, 108, 0.5);
+}
+
+.faq-heading .editorial-divider {
+  margin: 14px auto 4px;
+}
+
+.facility-section .editorial-divider {
+  margin: 16px auto 0;
+}
+
+/* Ikon SVG monokrom untuk pengumuman, fasilitas & live music */
+.ann-icon {
+  flex-shrink: 0;
+  color: #172d27;
+}
+
+.facility-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fac-icon {
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.live-music h3 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.music-icon {
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+/* Warm Lounge radius serasi + sentuhan Bistro di kartu menu */
+.service-card,
+.live-music,
+.faq-item {
+  border-radius: 18px;
+}
+
+.modal-box {
+  border-radius: 20px;
+}
+
+.group-header,
+.repeat-order-bar {
+  border-radius: 15px;
+}
+
+.menu-card {
+  border-radius: 18px;
+  border-left: 3px solid transparent;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.menu-card:hover {
+  border-left-color: var(--gold);
+  box-shadow: 0 10px 24px rgba(23, 45, 39, 0.06);
+}
+
+:root[data-theme="dark"] .menu-card:hover {
+  border-left-color: var(--gold);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.menu-card.signature-card {
+  border-top: 3px solid var(--gold);
+}
+
+.menu-card > .menu-description {
+  margin-bottom: 10px;
+}
+
+.menu-card > .sauce-select {
+  margin-top: 2px;
+  margin-bottom: 12px;
+}
+
+.menu-card > h4:has(+ .menu-price) {
+  margin-bottom: 14px;
+}
+
+.menu-price {
+  padding-top: 12px;
+  border-top: 1px dotted rgba(197, 167, 108, 0.45);
+}
+
+/* Siluet arch & double gold frame di foto Tentang SAFTI */
+.about-image {
+  position: relative;
+  height: 460px;
+  border-radius: 230px 230px 18px 18px;
+  overflow: hidden;
+}
+
+.about-image::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(197, 167, 108, 0.48);
+  border-radius: 220px 220px 10px 10px;
+  pointer-events: none;
+}
+
+/* Watermark angka 01–04 di kartu Lantai */
+.floor-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.floor-card::before {
+  content: attr(data-num);
+  position: absolute;
+  top: 4px;
+  right: 16px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 62px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--green);
+  opacity: 0.065;
+  pointer-events: none;
+  user-select: none;
+}
+
+:root[data-theme="dark"] .floor-card::before {
+  color: var(--gold);
+  opacity: 0.085;
+}
+
+.floor-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Watermark SAFTI tipis di latar Footer */
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: "SAFTI";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(92px, 23vw, 240px);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.032);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth accordion FAQ container helper */
+.faq-answer {
+  padding: 0;
+  border-top: none;
+  overflow: hidden;
+}
+
+.faq-answer-inner {
+  padding: 14px 20px 18px;
+  border-top: 1px solid #f0eee6;
+}
+
+:root[data-theme="dark"] .faq-answer-inner {
+  border-top-color: #264035;
+}
+
+@media(max-width: 650px) {
+  .hero-image::after {
+    inset: 10px;
+  }
+
+  .scroll-indicator {
+    right: 22px;
+    bottom: 22px;
+  }
+
+  .scroll-line {
+    height: 26px;
+  }
+
+  .about-image {
+    height: 320px;
+    border-radius: 170px 170px 16px 16px;
+  }
+
+  .about-image::after {
+    inset: 8px;
+    border-radius: 162px 162px 10px 10px;
+  }
+
+  .floor-card::before {
+    font-size: 52px;
+    right: 14px;
+  }
+
+  .menu-card {
+    border-radius: 16px;
+  }
+
+  .faq-answer-inner {
+    padding: 12px 16px 15px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .marquee-inner,
+  .scroll-line {
+    animation: none !important;
+  }
+  .btn-primary::after {
+    display: none;
+  }
+}
+
+/* =========================================
+   21. AKSES WI-FI DI BAGIAN FASILITAS
+   (Tetap menggunakan palet hijau · krem · emas)
+========================================= */
+
+.facility-list .facility-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: white;
+  border: 1px solid rgba(197, 167, 108, 0.55);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.facility-list .facility-link:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(23, 45, 39, 0.08);
+}
+
+.wifi-chip-cue {
+  font-style: normal;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.wifi-card {
+  max-width: 1040px;
+  margin: 0 auto 38px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  text-align: left;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.wifi-card.is-highlighted {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(197, 167, 108, 0.25), 0 12px 26px rgba(23, 45, 39, 0.08);
+}
+
+.wifi-card-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.wifi-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wifi-head-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 50%;
+  background: #fbf7ec;
+  border: 1px solid #dfcfa6;
+  color: var(--gold);
+}
+
+.wifi-eyebrow {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.wifi-title-wrap h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--green);
+  line-height: 1.2;
+}
+
+.wifi-subtitle {
+  max-width: 400px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.wifi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wifi-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.wifi-item:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.wifi-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wifi-item-area {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--green-light);
+  margin-bottom: 4px;
+}
+
+.wifi-item-scope {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.wifi-ssid {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.wifi-pass-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 8px 8px 14px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.wifi-pass-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wifi-pass-label {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: var(--gold);
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.wifi-pass {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--green);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.wifi-copy-btn {
+  flex-shrink: 0;
+  padding: 8px 15px;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .1s ease;
+}
+
+.wifi-copy-btn:hover {
+  background: var(--green);
+  color: white;
+}
+
+.wifi-copy-btn.is-copied {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #172d27;
+}
+
+.wifi-copy-btn:active {
+  transform: scale(.94);
+}
+
+/* Dark mode Wi-Fi overrides */
+:root[data-theme="dark"] .facility-list .facility-link {
+  background: #183028;
+  border-color: rgba(197, 167, 108, 0.48);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .facility-list .facility-link:hover {
+  border-color: var(--gold);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] .wifi-card {
+  background: #183028;
+  border-color: #294439;
+}
+
+:root[data-theme="dark"] .wifi-card.is-highlighted {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(197, 167, 108, 0.22), 0 12px 26px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] .wifi-head-icon {
+  background: #3b311c;
+  border-color: #63512c;
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .wifi-title-wrap h3 {
+  color: #f3efe2;
+}
+
+:root[data-theme="dark"] .wifi-item {
+  background: #0f1f1a;
+  border-color: #294439;
+}
+
+:root[data-theme="dark"] .wifi-item:hover {
+  border-color: var(--gold);
+}
+
+:root[data-theme="dark"] .wifi-pass-row {
+  background: #183028;
+  border-color: #294439;
+}
+
+:root[data-theme="dark"] .wifi-pass {
+  color: #f3e4be;
+}
+
+:root[data-theme="dark"] .wifi-copy-btn {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .wifi-copy-btn:hover {
+  background: var(--gold);
+  color: #0f1f1a;
+}
+
+:root[data-theme="dark"] .wifi-copy-btn.is-copied {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0f1f1a;
+}
+
+@media(max-width: 650px) {
+  .wifi-card {
+    padding: 18px 16px;
+  }
+
+  .wifi-card-head {
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+
+  .wifi-title-wrap h3 {
+    font-size: 19px;
+  }
+
+  .wifi-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .wifi-item {
+    padding: 14px;
+  }
+
+  .wifi-pass {
+    font-size: 13px;
+  }
+
+  .wifi-copy-btn {
+    padding: 7px 13px;
+  }
+}
   </style>
 </head>
 
 <body>
+
+  <div class="announcement-bar" id="announcement-bar" hidden>
+    <div class="announcement-inner">
+      <svg class="ann-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <span id="announcement-text"></span>
+      <a href="#" id="announcement-link" class="announcement-link" hidden></a>
+    </div>
+    <button type="button" class="announcement-close" id="announcement-close" aria-label="Tutup pengumuman">×</button>
+  </div>
 
   <header class="navbar">
     <a href="#" class="brand">
@@ -1450,17 +3508,39 @@ a {
       <span class="brand-sub">COFFEE AND SPACE</span>
     </a>
 
-    <button class="mobile-menu" id="mobile-menu" aria-label="Buka navigasi">
-      ☰
-    </button>
+    <div class="nav-right">
+      <nav id="nav-links">
+        <a href="#home">Beranda</a>
+        <a href="#menu">Menu</a>
+        <a href="#services">Ruang Kami</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact" class="nav-cta">Hubungi Kami ↗</a>
+      </nav>
 
-    <nav id="nav-links">
-      <a href="#home">Beranda</a>
-      <a href="#menu">Menu</a>
-      <a href="#services">Ruang Kami</a>
-      <a href="#about">Tentang</a>
-      <a href="#contact" class="nav-cta">Hubungi Kami ↗</a>
-    </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti mode gelap / terang">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <button class="mobile-menu" id="mobile-menu" aria-label="Buka navigasi" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
 
@@ -1497,15 +3577,30 @@ a {
         <div class="hero-caption">
           <span>BREWING JOY</span>
         </div>
+        <a href="#intro" class="scroll-indicator" aria-label="Gulir ke bawah">
+          <span>SCROLL</span>
+          <i class="scroll-line" aria-hidden="true"></i>
+        </a>
       </div>
     </section>
 
 
+    <!-- MARQUEE -->
+
+    <div class="marquee-strip" aria-label="Layanan utama SAFTI">
+      <div class="marquee-inner">
+        <div class="marquee-track"><span>COFFEE</span><i class="marquee-dot" aria-hidden="true">✦</i><span>DINING</span><i class="marquee-dot" aria-hidden="true">✦</i><span>BUFFET</span><i class="marquee-dot" aria-hidden="true">✦</i><span>KARAOKE</span><i class="marquee-dot" aria-hidden="true">✦</i><span>CO-WORKING</span><i class="marquee-dot" aria-hidden="true">✦</i><span>ROOFTOP LT. 4</span><i class="marquee-dot" aria-hidden="true">✦</i><span>LIVE MUSIC</span><i class="marquee-dot" aria-hidden="true">✦</i></div>
+        <div class="marquee-track" aria-hidden="true"><span>COFFEE</span><i class="marquee-dot" aria-hidden="true">✦</i><span>DINING</span><i class="marquee-dot" aria-hidden="true">✦</i><span>BUFFET</span><i class="marquee-dot" aria-hidden="true">✦</i><span>KARAOKE</span><i class="marquee-dot" aria-hidden="true">✦</i><span>CO-WORKING</span><i class="marquee-dot" aria-hidden="true">✦</i><span>ROOFTOP LT. 4</span><i class="marquee-dot" aria-hidden="true">✦</i><span>LIVE MUSIC</span><i class="marquee-dot" aria-hidden="true">✦</i></div>
+      </div>
+    </div>
+
+
     <!-- INTRO -->
 
-    <section class="intro">
+    <section class="intro" id="intro">
       <span class="eyebrow">THE SAFTI EXPERIENCE</span>
       <h2>Satu tempat,<br><span>banyak cerita.</span></h2>
+      <div class="editorial-divider" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg><span></span></div>
       <p>
         Empat lantai buat segala suasana—dari ruang kerja, karaoke,
         sampai rooftop indoor &amp; outdoor di lantai 4. Ngopi pagi,
@@ -1527,7 +3622,10 @@ a {
           <p class="menu-tax-note">Semua harga sudah termasuk pajak.</p>
         </div>
 
-        <span class="item-counter" id="menu-count">0 MENU</span>
+        <div class="heading-meta">
+          <span class="item-counter" id="menu-count">0 MENU</span>
+          <button type="button" class="mini-share-btn" data-share-menu>↗ Bagikan Menu</button>
+        </div>
       </div>
 
       <div class="menu-controls">
@@ -1544,6 +3642,22 @@ a {
           placeholder="Cari menu..."
           aria-label="Cari menu"
         >
+      </div>
+
+      <div class="repeat-order-bar" id="repeat-order-bar" hidden>
+        <div class="repeat-order-info">
+          <span class="repeat-order-title" id="repeat-order-title">Pesanan Terakhir</span>
+          <span class="repeat-order-preview" id="repeat-order-preview"></span>
+        </div>
+        <div class="repeat-order-actions">
+          <button type="button" class="repeat-order-btn" id="repeat-order-btn">↺ Ulangi Pesanan</button>
+          <button type="button" class="repeat-order-dismiss" id="repeat-order-dismiss" aria-label="Hapus riwayat pesanan terakhir">×</button>
+        </div>
+      </div>
+
+      <div class="menu-quick-bar" id="menu-quick-bar">
+        <button type="button" class="toggle-all-btn" id="toggle-all-groups">Buka Semua</button>
+        <div class="group-chips" id="group-chips" aria-label="Lompat ke kategori menu"></div>
       </div>
 
       <div id="menu-container"></div>
@@ -1570,7 +3684,7 @@ a {
       <div class="service-grid">
 
         <article class="service-card buffet-card">
-          <img class="service-poster" src="assets/buffet.jpg" alt="Buffet Packages">
+          <img class="service-poster" src="assets/buffet.jpg" alt="Buffet Packages" loading="lazy">
           <div class="service-content">
             <span class="service-number">01 / DINING</span>
             <h3>Buffet Packages</h3>
@@ -1583,7 +3697,7 @@ a {
         </article>
 
         <article class="service-card karaoke-card">
-          <img class="service-poster" src="assets/karaoke.png" alt="Paket Karaoke &amp; Lounge">
+          <img class="service-poster" src="assets/karaoke.png" alt="Paket Karaoke &amp; Lounge" loading="lazy">
           <div class="service-content">
             <span class="service-number">02 / ENTERTAINMENT</span>
             <h3>Karaoke &amp; Lounge</h3>
@@ -1596,7 +3710,7 @@ a {
         </article>
 
         <article class="service-card coworking-card">
-          <img class="service-poster" src="assets/coworking.jpg" alt="Co-working Space">
+          <img class="service-poster" src="assets/coworking.jpg" alt="Co-working Space" loading="lazy">
           <div class="service-content">
             <span class="service-number">03 / WORKSPACE</span>
             <h3>Co-working Space</h3>
@@ -1612,24 +3726,97 @@ a {
     </section>
 
 
-    <!-- FASILITAS -->
+    <!-- FASILITAS & PANDUAN LANTAI -->
 
-    <section class="facility-section section">
+    <section class="facility-section section" id="facility">
       <span class="eyebrow">MAKIN BETAH</span>
       <h2>Semua sudah <span>tersedia.</span></h2>
+      <div class="editorial-divider" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg><span></span></div>
       <div class="facility-list">
-        <span>🏢 4 Lantai</span>
-        <span>🌆 Rooftop Indoor &amp; Outdoor</span>
-        <span>📶 Wi-Fi</span>
-        <span>❄️ Full AC</span>
-        <span>🅿️ Free Parkir</span>
-        <span>🕌 Musholla</span>
-        <span>🔌 Stopkontak</span>
+        <span>
+          <svg class="fac-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg>
+          4 Lantai
+        </span>
+        <span>
+          <svg class="fac-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20v-6l4-2v8"/><path d="M12 20v-9l4-2v11"/><path d="M17 6a3 3 0 1 1 3 3"/></svg>
+          Rooftop Indoor &amp; Outdoor
+        </span>
+        <a href="#wifi-card" class="facility-link" id="wifi-chip" aria-label="Lihat password Wi-Fi">
+          <svg class="fac-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.6a10 10 0 0 1 14 0"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/></svg>
+          Wi-Fi
+          <i class="wifi-chip-cue" aria-hidden="true">↓</i>
+        </a>
+        <span>
+          <svg class="fac-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20"/><path d="M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/><path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></svg>
+          Full AC
+        </span>
+        <span>
+          <svg class="fac-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 17V7h3.8a2.7 2.7 0 0 1 0 5.4H9.5"/></svg>
+          Free Parkir
+        </span>
+        <span>
+          <svg class="fac-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 14.8A7.5 7.5 0 0 1 9.2 5.5a7.5 7.5 0 1 0 9.3 9.3z"/><path d="M16.5 4.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5z"/></svg>
+          Musholla
+        </span>
+        <span>
+          <svg class="fac-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v4a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8z"/><path d="M12 18v3"/></svg>
+          Stopkontak
+        </span>
+      </div>
+
+      <div class="floor-guide">
+        <article class="floor-card" data-num="01">
+          <span class="floor-badge">LANTAI 1</span>
+          <h4>Coffee Bar &amp; Main Area</h4>
+          <p>Area utama buat ngopi santai, ketemu teman, atau mampir cepat.</p>
+        </article>
+        <article class="floor-card" data-num="02">
+          <span class="floor-badge">LANTAI 2</span>
+          <h4>Balkon &amp; VIP Karaoke</h4>
+          <p>Spot semi-terbuka buat ngobrol santai serta ruang privat buat nyanyi bareng.</p>
+        </article>
+        <article class="floor-card" data-num="03">
+          <span class="floor-badge">LANTAI 3</span>
+          <h4>Area Lantai 3</h4>
+          <p>Ruang santai nyaman ber-AC buat kumpul bareng atau nongkrong lebih tenang.</p>
+        </article>
+        <article class="floor-card" data-num="04">
+          <span class="floor-badge">LANTAI 4</span>
+          <h4>Rooftop Indoor &amp; Outdoor</h4>
+          <p>Pemandangan paling asyik, lengkap dengan live music tiap malam minggu.</p>
+        </article>
+      </div>
+
+      <div class="wifi-card" id="wifi-card">
+        <div class="wifi-card-head">
+          <div class="wifi-title-wrap">
+            <svg class="wifi-head-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 8.8a15 15 0 0 1 20 0"/>
+              <path d="M5 12.6a10 10 0 0 1 14 0"/>
+              <path d="M8.5 16.4a5 5 0 0 1 7 0"/>
+              <circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <div>
+              <span class="wifi-eyebrow">AKSES WI-FI</span>
+              <h3>Langsung konek &amp; salin sandi</h3>
+            </div>
+          </div>
+          <p class="wifi-subtitle">Semua area café pakai Wi-Fi yang sama. Untuk area Co-working Space (CWS), gunakan sandi khusus.</p>
+        </div>
+
+        <div class="wifi-grid" id="wifi-list"></div>
       </div>
 
       <div class="live-music">
         <span class="eyebrow">SETIAP MALAM MINGGU · LT. 4</span>
-        <h3>🎶 Live Music di Rooftop Outdoor</h3>
+        <h3>
+          <svg class="music-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          Live Music di Rooftop Outdoor
+        </h3>
         <p>Malam minggumu jangan sepi. Nikmati kopi dan angin malam di rooftop outdoor sambil dengerin musik langsung.</p>
       </div>
     </section>
@@ -1660,6 +3847,20 @@ a {
     </section>
 
 
+    <!-- FAQ -->
+
+    <section class="faq-section section" id="faq">
+      <div class="section-heading faq-heading">
+        <span class="eyebrow">PERTANYAAN UMUM</span>
+        <h2>Sering <span>Ditanyakan</span></h2>
+        <div class="editorial-divider" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg><span></span></div>
+        <p>Info cepat sebelum mampir atau menghubungi admin kami.</p>
+      </div>
+
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+
+
     <!-- CONTACT -->
 
     <section class="contact-section" id="contact">
@@ -1686,9 +3887,21 @@ a {
         Soho Patra Park, Blok E1, Cirebon
       </div>
 
+      <div class="contact-map">
+        <iframe
+          src="https://maps.google.com/maps?q=Soho%20Patra%20Park%20Cirebon&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          title="Lokasi SAFTI Coffee and Space di Soho Patra Park, Cirebon"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
+
       <div class="contact-links">
         <a href="https://maps.app.goo.gl/w6zFDfdV3RHP5Fyc8?g_st=ac" target="_blank" rel="noopener">Google Maps ↗</a>
         <a href="https://www.instagram.com/safti.coffeespace/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://maps.app.goo.gl/w6zFDfdV3RHP5Fyc8?g_st=ac" id="review-link" class="contact-link-review" target="_blank" rel="noopener">★ Kasih Ulasan Google ↗</a>
+        <button type="button" class="contact-link-btn" data-share-menu>Bagikan Menu ↗</button>
       </div>
     </section>
 
@@ -1744,6 +3957,8 @@ a {
 
       <div id="order-list"></div>
 
+      <div id="order-upsell" class="order-upsell" hidden></div>
+
       <div class="order-total-row">
         <span>Total <small class="tax-note">(sudah termasuk pajak)</small></span>
         <strong id="order-total">Rp0</strong>
@@ -1784,8 +3999,11 @@ a {
         placeholder="Contoh: less sugar, tidak pedas, atau nomor meja..."
       ></textarea>
 
+      <div id="order-closed-notice" class="order-closed-notice" role="status" aria-live="polite" hidden></div>
+
       <div class="order-actions">
         <button type="button" class="btn btn-clear" id="order-clear">Kosongkan</button>
+        <button type="button" class="btn btn-copy" id="order-copy">Salin Teks</button>
         <a href="#" class="btn btn-primary order-send" id="order-send" target="_blank" rel="noopener">
           Kirim ke WhatsApp ↗
         </a>
@@ -1815,6 +4033,64 @@ a {
 
 // Nomor WhatsApp admin (format 62 tanpa tanda +)
 const ADMIN_WA = "6289508371086";
+
+// Ganti dengan link ulasan langsung dari Google Business Profile (mis. https://g.page/r/.../review) jika sudah punya
+const GOOGLE_REVIEW_URL = "https://maps.app.goo.gl/w6zFDfdV3RHP5Fyc8?g_st=ac";
+
+// Pengumuman tipis di bagian paling atas halaman (ubah enabled ke false untuk menyembunyikan)
+const ANNOUNCEMENT = {
+  enabled: true,
+  text: "Live Music setiap Malam Minggu di Rooftop Outdoor Lt. 4!",
+  link: "#facility",
+  linkLabel: "Lihat jadwal & area →"
+};
+
+// Berapa menit sebelum jam tutup status berubah jadi "Segera Tutup · Last Order"
+const LAST_ORDER_BEFORE_CLOSE_MINS = 60;
+
+// Konfigurasi Wi-Fi (isi "ssid" jika ingin menampilkan nama jaringan Wi-Fi)
+const WIFI_INFO = [
+  {
+    area: "Area Café",
+    scope: "Semua area café · Lantai 1–4 & Rooftop",
+    ssid: "Safti Coffe and Space E1",
+    password: "ngopiduluaja"
+  },
+  {
+    area: "Co-working Space (CWS)",
+    scope: "Khusus area CWS",
+    ssid: "",
+    password: "saftilantai1"
+  }
+];
+
+// Daftar FAQ (edit teks di bawah ini sesuai kebijakan kafe)
+const FAQ_ITEMS = [
+  {
+    q: "Metode pembayaran apa saja yang tersedia?",
+    a: "Kami menerima pembayaran tunai, kartu debit/kredit melalui mesin EDC, serta QRIS langsung di kasir. Semua harga pada menu ini sudah termasuk pajak."
+  },
+  {
+    q: "Apakah tersedia area smoking dan non-smoking?",
+    a: "Tersedia area indoor ber-AC maupun area semi-terbuka/outdoor di Balkon Lantai 2 dan Rooftop Outdoor Lantai 4. Untuk memastikan meja sesuai preferensi smoking atau non-smoking, silakan konfirmasi ke waiter atau admin kami."
+  },
+  {
+    q: "Di mana lokasi parkir dan Musholla?",
+    a: "SAFTI berada di Soho Patra Park, Blok E1, Cirebon dengan fasilitas free parkir dan Musholla untuk pengunjung. Waiter kami siap mengarahkan lokasinya saat kamu tiba."
+  },
+  {
+    q: "Apakah Baileys Latte mengandung alkohol?",
+    a: "Tidak. Baileys Latte di SAFTI 100% non-alkohol karena menggunakan sirup rasa Baileys."
+  },
+  {
+    q: "Apakah ada Wi-Fi dan stopkontak buat kerja atau nugas?",
+    a: `Ya, tersedia Wi-Fi, Full AC, dan stopkontak di area kafe. Wi-Fi semua area café: "${WIFI_INFO[0].ssid}" (sandi: "${WIFI_INFO[0].password}") dan khusus area Co-working Space (CWS) sandi: "${WIFI_INFO[1].password}". Untuk rapat privat atau ruang kerja khusus, tersedia paket Meeting Room, Large Meeting Room, dan Private Office.`
+  },
+  {
+    q: "Bagaimana cara booking Karaoke Room, Co-working Space, atau Buffet?",
+    a: "Pilih layanan di bagian Ruang Kami untuk melihat detail paketnya, lalu klik tombol Reservasi via WhatsApp agar admin bisa langsung membantu cek ketersediaan tanggal, jam, dan kapasitas ruangan."
+  }
+];
 
 
 /* =========================================
@@ -1855,6 +4131,7 @@ const menus = [
   {name:"Taro Latte",group:"Non-Coffee",cat:"drinks",hot:26,ice:27},
   {name:"Red Velvet",group:"Non-Coffee",cat:"drinks",hot:26,ice:27},
   {name:"Strawberry Latte",group:"Non-Coffee",cat:"drinks",price:27},
+  {name:"Mineral Water",group:"Non-Coffee",cat:"drinks",price:8},
 
   // FLAVOUR TEA
   {name:"Lemon Tea",group:"Flavour Tea",cat:"drinks",hot:22,ice:25},
@@ -1920,8 +4197,8 @@ const menus = [
 
   // HOT PLATE
   {name:"Mie Ayam Hotplate",group:"Hot Plate",cat:"food",price:28},
-  {name:"Sirloin Steak",group:"Hot Plate",cat:"food",price:52},
-  {name:"Tenderloin Steak",group:"Hot Plate",cat:"food",price:57},
+  {name:"Sirloin Steak",group:"Hot Plate",cat:"food",price:52,desc:"Pilih saus saat memesan",sauces:["Demiglace","BBQ","Blackpepper"]},
+  {name:"Tenderloin Steak",group:"Hot Plate",cat:"food",price:57,desc:"Pilih saus saat memesan",sauces:["Demiglace","BBQ","Blackpepper"]},
   {name:"Crispy Chicken Hotplate",group:"Hot Plate",cat:"food",price:35},
   {name:"Dori Fish Hotplate",group:"Hot Plate",cat:"food",price:35},
 
@@ -1929,9 +4206,9 @@ const menus = [
   {name:"Nasi Goreng Original",group:"Main Course",cat:"food",price:35},
   {name:"Nasi Goreng Kampung",group:"Main Course",cat:"food",price:37},
   {name:"Nasi Goreng Seafood",group:"Main Course",cat:"food",price:44},
-  {name:"Ricebowl Chicken",group:"Main Course",cat:"food",price:33},
-  {name:"Ricebowl Dori",group:"Main Course",cat:"food",price:33},
-  {name:"Ricebowl Beef",group:"Main Course",cat:"food",price:39},
+  {name:"Ricebowl Chicken",group:"Main Course",cat:"food",price:33,desc:"Pilih saus saat memesan",sauces:["BBQ","Teriyaki Mayo","Mentai","Sambal Matah"]},
+  {name:"Ricebowl Dori",group:"Main Course",cat:"food",price:33,desc:"Pilih saus saat memesan",sauces:["BBQ","Teriyaki Mayo","Mentai","Sambal Matah"]},
+  {name:"Ricebowl Beef",group:"Main Course",cat:"food",price:39,desc:"Pilih saus saat memesan",sauces:["BBQ","Teriyaki Mayo","Mentai","Sambal Matah"]},
   {name:"Potato Baked Chicken",group:"Main Course",cat:"food",price:40},
   {name:"Cordon Bleu Chicken",group:"Main Course",cat:"food",price:44},
   {name:"Cordon Bleu Beef",group:"Main Course",cat:"food",price:50},
@@ -2096,6 +4373,9 @@ const coworkingPackages = [
 ========================================= */
 
 const ORDER_STORAGE_KEY = "safti_order_note_v1";
+const ORDER_META_KEY = "safti_order_meta_v1";
+const ORDER_LAST_KEY = "safti_last_order_v1";
+const UPSELL_SOURCE_GROUPS = new Set(["Main Course", "Soup"]);
 let orderItems = [];
 
 try {
@@ -2105,6 +4385,30 @@ try {
   }
 } catch (_) {
   orderItems = [];
+}
+
+function loadOrderMeta() {
+  try {
+    const meta = JSON.parse(localStorage.getItem(ORDER_META_KEY) || "{}");
+    const nameEl = document.getElementById("order-name");
+    const floorEl = document.getElementById("order-floor");
+    if (nameEl && typeof meta.name === "string") nameEl.value = meta.name;
+    if (floorEl && typeof meta.floor === "string") floorEl.value = meta.floor;
+  } catch (_) {}
+}
+
+function saveOrderMeta() {
+  try {
+    const nameEl = document.getElementById("order-name");
+    const floorEl = document.getElementById("order-floor");
+    localStorage.setItem(
+      ORDER_META_KEY,
+      JSON.stringify({
+        name: nameEl ? nameEl.value.trim() : "",
+        floor: floorEl ? floorEl.value : ""
+      })
+    );
+  } catch (_) {}
 }
 
 function saveOrder() {
@@ -2146,13 +4450,162 @@ function clearOrder() {
   updateOrderUI();
 }
 
-function buildOrderWhatsAppUrl() {
-  if (orderItems.length === 0) {
-    return buildWhatsAppUrl("SAFTI Coffee and Space");
+function getOrderBaseName(variantName) {
+  return variantName.replace(/\s*\([^)]*\)$/, "");
+}
+
+function resolveCurrentMenuPrice(variantName) {
+  const exact = menus.find(m => m.name === variantName);
+  if (exact && typeof exact.price === "number") return exact.price;
+  const match = variantName.match(/^(.*)\s\(([^)]+)\)$/);
+  if (!match) return null;
+  const base = menus.find(m => m.name === match[1]);
+  if (!base) return null;
+  const variant = match[2];
+  if (variant === "HOT" && typeof base.hot === "number") return base.hot;
+  if (variant === "ICE" && typeof base.ice === "number") return base.ice;
+  if (Array.isArray(base.sauces) && base.sauces.includes(variant) && typeof base.price === "number") {
+    return base.price;
   }
-  const lines = orderItems.map(
-    it => `• ${it.qty}× ${it.name} — ${formatPrice(it.price * it.qty)}`
-  );
+  return null;
+}
+
+function saveLastOrderSnapshot() {
+  if (orderItems.length === 0) return;
+  try {
+    localStorage.setItem(
+      ORDER_LAST_KEY,
+      JSON.stringify({
+        items: orderItems.map(it => ({ name: it.name, price: it.price, qty: it.qty })),
+        savedAt: Date.now()
+      })
+    );
+  } catch (_) {}
+  renderRepeatOrderBar();
+}
+
+function getValidatedLastOrder() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(ORDER_LAST_KEY) || "null");
+    if (!raw || !Array.isArray(raw.items)) return [];
+    return raw.items
+      .map(it => {
+        if (!it || typeof it.name !== "string" || !(it.qty > 0)) return null;
+        const currentPrice = resolveCurrentMenuPrice(it.name);
+        if (currentPrice === null) return null;
+        return { name: it.name, price: currentPrice, qty: Math.floor(it.qty) };
+      })
+      .filter(Boolean);
+  } catch (_) {
+    return [];
+  }
+}
+
+function renderRepeatOrderBar() {
+  const bar = document.getElementById("repeat-order-bar");
+  const titleEl = document.getElementById("repeat-order-title");
+  const previewEl = document.getElementById("repeat-order-preview");
+  if (!bar || !titleEl || !previewEl) return;
+
+  const items = getValidatedLastOrder();
+  if (items.length === 0) {
+    bar.hidden = true;
+    return;
+  }
+
+  const totalQty = items.reduce((s, it) => s + it.qty, 0);
+  const totalPrice = items.reduce((s, it) => s + it.price * it.qty, 0);
+  const preview = items.map(it => `${it.qty}× ${it.name}`).join(", ");
+
+  titleEl.textContent = `Pesanan terakhirmu (${totalQty} item · ${formatPrice(totalPrice)})`;
+  previewEl.textContent = preview;
+  bar.hidden = false;
+}
+
+function renderOrderUpsell() {
+  const upsellEl = document.getElementById("order-upsell");
+  if (!upsellEl) return;
+
+  const hasMainOrSoup = orderItems.some(it => {
+    const base = getOrderBaseName(it.name);
+    const found = menus.find(m => m.name === base);
+    return found && UPSELL_SOURCE_GROUPS.has(found.group);
+  });
+
+  const additionalItems = menus.filter(m => m.group === "Additional");
+  if (!hasMainOrSoup || additionalItems.length === 0) {
+    upsellEl.hidden = true;
+    upsellEl.innerHTML = "";
+    return;
+  }
+
+  upsellEl.innerHTML = "";
+  const title = document.createElement("span");
+  title.className = "order-upsell-title";
+  title.textContent = "Lengkapi pesananmu (Additional):";
+
+  const list = document.createElement("div");
+  list.className = "order-upsell-list";
+
+  additionalItems.forEach(item => {
+    const qty = getOrderQty(item.name);
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = qty > 0 ? "upsell-pill is-added" : "upsell-pill";
+    pill.setAttribute("aria-label", `Tambah ${item.name} ke pesanan`);
+
+    const label = document.createElement("span");
+    label.textContent = qty > 0 ? `${item.name} (${qty}) +` : `+ ${item.name}`;
+
+    const price = document.createElement("span");
+    price.className = "upsell-price";
+    price.textContent = `· ${formatPrice(item.price)}`;
+
+    pill.append(label, price);
+    pill.addEventListener("click", () => addToOrder(item.name, item.price));
+    list.appendChild(pill);
+  });
+
+  upsellEl.append(title, list);
+  upsellEl.hidden = false;
+}
+
+function getOrderItemCategory(variantName) {
+  const base = getOrderBaseName(variantName);
+  const found = menus.find(m => m.name === base);
+  if (found && found.cat === "drinks") return "drinks";
+  if (found && found.cat === "food") return "food";
+  return "other";
+}
+
+function groupOrderItemsByCategory(items) {
+  const groups = [
+    { key: "drinks", label: "Minuman", items: [] },
+    { key: "food", label: "Makanan", items: [] },
+    { key: "other", label: "Lainnya", items: [] }
+  ];
+  items.forEach(it => {
+    const cat = getOrderItemCategory(it.name);
+    const target = groups.find(g => g.key === cat) || groups[2];
+    target.items.push(it);
+  });
+  return groups
+    .filter(g => g.items.length > 0)
+    .map(g => ({
+      ...g,
+      qty: g.items.reduce((sum, it) => sum + it.qty, 0),
+      subtotal: g.items.reduce((sum, it) => sum + it.price * it.qty, 0)
+    }));
+}
+
+function buildOrderMessageText() {
+  const grouped = groupOrderItemsByCategory(orderItems);
+  const bodyBlocks = grouped.map(g => {
+    const itemLines = g.items.map(
+      it => `• ${it.qty}× ${it.name} — ${formatPrice(it.price * it.qty)}`
+    );
+    return `*${g.label}* (Subtotal: ${formatPrice(g.subtotal)})\n${itemLines.join("\n")}`;
+  });
   const total = orderItems.reduce((sum, it) => sum + it.price * it.qty, 0);
   const nameEl = document.getElementById("order-name");
   const floorEl = document.getElementById("order-floor");
@@ -2163,7 +4616,7 @@ function buildOrderWhatsAppUrl() {
 
   let message =
     "Halo Admin SAFTI! Saya ingin mencatat/memesan menu berikut:\n\n" +
-    lines.join("\n") +
+    bodyBlocks.join("\n\n") +
     `\n\nTotal: ${formatPrice(total)} (sudah termasuk pajak)`;
 
   if (customerName) {
@@ -2176,7 +4629,14 @@ function buildOrderWhatsAppUrl() {
     message += `\nCatatan: ${noteText}`;
   }
 
-  return "https://wa.me/" + ADMIN_WA + "?text=" + encodeURIComponent(message);
+  return message;
+}
+
+function buildOrderWhatsAppUrl() {
+  if (orderItems.length === 0) {
+    return buildWhatsAppUrl("SAFTI Coffee and Space");
+  }
+  return "https://wa.me/" + ADMIN_WA + "?text=" + encodeURIComponent(buildOrderMessageText());
 }
 
 function updateOrderUI() {
@@ -2210,48 +4670,70 @@ function updateOrderUI() {
       empty.textContent = "Belum ada menu yang dicatat.";
       listEl.appendChild(empty);
     } else {
-      orderItems.forEach(it => {
-        const row = document.createElement("div");
-        row.className = "order-item";
+      const grouped = groupOrderItemsByCategory(orderItems);
+      grouped.forEach(g => {
+        const block = document.createElement("div");
+        block.className = "order-category-block";
 
-        const info = document.createElement("div");
-        info.className = "order-item-info";
+        const header = document.createElement("div");
+        header.className = "order-category-header";
 
-        const title = document.createElement("h4");
-        title.textContent = it.name;
+        const headerLabel = document.createElement("span");
+        headerLabel.textContent = `${g.label} · ${g.qty} item`;
 
-        const sub = document.createElement("span");
-        sub.textContent = `${formatPrice(it.price)} / item`;
+        const headerSub = document.createElement("strong");
+        headerSub.textContent = formatPrice(g.subtotal);
 
-        info.append(title, sub);
+        header.append(headerLabel, headerSub);
+        block.appendChild(header);
 
-        const ctrl = document.createElement("div");
-        ctrl.className = "qty-control";
+        g.items.forEach(it => {
+          const row = document.createElement("div");
+          row.className = "order-item";
 
-        const minus = document.createElement("button");
-        minus.type = "button";
-        minus.className = "qty-btn";
-        minus.textContent = "−";
-        minus.setAttribute("aria-label", `Kurangi ${it.name}`);
-        minus.addEventListener("click", () => changeOrderQty(it.name, -1));
+          const info = document.createElement("div");
+          info.className = "order-item-info";
 
-        const qty = document.createElement("span");
-        qty.className = "qty-value";
-        qty.textContent = String(it.qty);
+          const title = document.createElement("h4");
+          title.textContent = it.name;
 
-        const plus = document.createElement("button");
-        plus.type = "button";
-        plus.className = "qty-btn";
-        plus.textContent = "+";
-        plus.setAttribute("aria-label", `Tambah ${it.name}`);
-        plus.addEventListener("click", () => changeOrderQty(it.name, 1));
+          const sub = document.createElement("span");
+          sub.textContent = `${formatPrice(it.price)} / item`;
 
-        ctrl.append(minus, qty, plus);
-        row.append(info, ctrl);
-        listEl.appendChild(row);
+          info.append(title, sub);
+
+          const ctrl = document.createElement("div");
+          ctrl.className = "qty-control";
+
+          const minus = document.createElement("button");
+          minus.type = "button";
+          minus.className = "qty-btn";
+          minus.textContent = "−";
+          minus.setAttribute("aria-label", `Kurangi ${it.name}`);
+          minus.addEventListener("click", () => changeOrderQty(it.name, -1));
+
+          const qty = document.createElement("span");
+          qty.className = "qty-value";
+          qty.textContent = String(it.qty);
+
+          const plus = document.createElement("button");
+          plus.type = "button";
+          plus.className = "qty-btn";
+          plus.textContent = "+";
+          plus.setAttribute("aria-label", `Tambah ${it.name}`);
+          plus.addEventListener("click", () => changeOrderQty(it.name, 1));
+
+          ctrl.append(minus, qty, plus);
+          row.append(info, ctrl);
+          block.appendChild(row);
+        });
+
+        listEl.appendChild(block);
       });
     }
   }
+
+  renderOrderUpsell();
 }
 
 
@@ -2265,6 +4747,28 @@ const menuCount = document.getElementById("menu-count");
 const emptyMessage = document.getElementById("empty-message");
 
 let activeCategory = "all";
+let menuGroupControls = [];
+
+function syncToggleAllButton() {
+  const toggleBtn = document.getElementById("toggle-all-groups");
+  if (!toggleBtn) return;
+  if (menuGroupControls.length === 0) {
+    toggleBtn.hidden = true;
+    return;
+  }
+  toggleBtn.hidden = false;
+  const allOpen = menuGroupControls.every(g => g.heading.getAttribute("aria-expanded") === "true");
+  toggleBtn.textContent = allOpen ? "Tutup Semua" : "Buka Semua";
+  toggleBtn.setAttribute("aria-expanded", String(allOpen));
+}
+
+function scrollToMenuGroup(sectionEl) {
+  const navbar = document.querySelector(".navbar");
+  const controls = document.querySelector(".menu-controls");
+  const offset = (navbar ? navbar.offsetHeight : 0) + (controls ? controls.offsetHeight : 0) + 12;
+  const top = sectionEl.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
 
 function formatPrice(value) {
   return "Rp" + (value * 1000).toLocaleString("id-ID");
@@ -2300,8 +4804,14 @@ function renderMenu() {
   }
 
   container.innerHTML = "";
+  menuGroupControls = [];
+
+  const quickBar = document.getElementById("menu-quick-bar");
+  const chipsContainer = document.getElementById("group-chips");
+  if (chipsContainer) chipsContainer.innerHTML = "";
 
   const groups = [...new Set(filtered.map(item => item.group))];
+  if (quickBar) quickBar.hidden = groups.length === 0;
 
   groups.forEach((group, index) => {
 
@@ -2343,6 +4853,19 @@ function renderMenu() {
       const prices = document.createElement("div");
       prices.className = "menu-price";
 
+      let sauceSelect = null;
+      if (Array.isArray(item.sauces) && item.sauces.length > 0) {
+        sauceSelect = document.createElement("select");
+        sauceSelect.className = "sauce-select";
+        sauceSelect.setAttribute("aria-label", `Pilih saus untuk ${item.name}`);
+        item.sauces.forEach(s => {
+          const opt = document.createElement("option");
+          opt.value = s;
+          opt.textContent = `Saus: ${s}`;
+          sauceSelect.appendChild(opt);
+        });
+      }
+
       const appendPriceRow = (label, priceValue) => {
         const row = document.createElement("div");
         row.className = "price-row";
@@ -2356,19 +4879,31 @@ function renderMenu() {
         }
         price.appendChild(document.createTextNode(formatPrice(priceValue)));
 
-        const variantName = label ? `${item.name} (${label})` : item.name;
+        const getVariantName = () => {
+          if (sauceSelect) return `${item.name} (${sauceSelect.value})`;
+          return label ? `${item.name} (${label})` : item.name;
+        };
+
         const addBtn = document.createElement("button");
         addBtn.type = "button";
         addBtn.className = "add-btn";
-        addBtn.dataset.orderKey = variantName;
-        addBtn.setAttribute("aria-label", `Tambah ${variantName} ke catatan pesanan`);
 
-        const qty = getOrderQty(variantName);
-        addBtn.textContent = qty > 0 ? `+ (${qty})` : "+ Catat";
-        if (qty > 0) addBtn.classList.add("in-cart");
+        const syncBtn = () => {
+          const vName = getVariantName();
+          addBtn.dataset.orderKey = vName;
+          addBtn.setAttribute("aria-label", `Tambah ${vName} ke catatan pesanan`);
+          const qty = getOrderQty(vName);
+          addBtn.textContent = qty > 0 ? `+ (${qty})` : "+ Catat";
+          addBtn.classList.toggle("in-cart", qty > 0);
+        };
+
+        syncBtn();
+        if (sauceSelect) {
+          sauceSelect.addEventListener("change", syncBtn);
+        }
 
         addBtn.addEventListener("click", () => {
-          addToOrder(variantName, priceValue);
+          addToOrder(getVariantName(), priceValue);
         });
 
         row.append(price, addBtn);
@@ -2390,6 +4925,7 @@ function renderMenu() {
       }
       card.append(name);
       if (item.desc) card.append(description);
+      if (sauceSelect) card.append(sauceSelect);
       card.append(prices);
       grid.appendChild(card);
 
@@ -2399,25 +4935,108 @@ function renderMenu() {
     heading.tabIndex = 0;
     heading.setAttribute("role", "button");
 
-    const setOpen = open => {
-      grid.hidden = !open;
+    const setOpen = (open, animate = false) => {
       heading.setAttribute("aria-expanded", String(open));
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (grid._saftiAnim) {
+        grid._saftiAnim.cancel();
+        grid._saftiAnim = null;
+      }
+
+      if (!animate || reduced || typeof grid.animate !== "function") {
+        grid.hidden = !open;
+        grid.style.height = "";
+        grid.style.overflow = "";
+        grid.style.opacity = "";
+        return;
+      }
+
+      if (open) {
+        if (!grid.hidden && grid.style.height === "") return;
+        grid.hidden = false;
+        const startH = grid.style.height ? grid.getBoundingClientRect().height : 0;
+        grid.style.height = "auto";
+        const targetH = grid.scrollHeight;
+        grid.style.overflow = "hidden";
+        grid.style.height = startH + "px";
+        const anim = grid.animate(
+          [
+            { height: startH + "px", opacity: startH > 0 ? 0.6 : 0 },
+            { height: targetH + "px", opacity: 1 }
+          ],
+          { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        grid._saftiAnim = anim;
+        anim.onfinish = () => {
+          if (grid._saftiAnim !== anim) return;
+          grid._saftiAnim = null;
+          grid.style.height = "";
+          grid.style.overflow = "";
+          grid.style.opacity = "";
+        };
+      } else {
+        if (grid.hidden) return;
+        const startH = grid.getBoundingClientRect().height || grid.scrollHeight;
+        grid.style.overflow = "hidden";
+        const anim = grid.animate(
+          [
+            { height: startH + "px", opacity: 1 },
+            { height: "0px", opacity: 0 }
+          ],
+          { duration: 230, easing: "ease-in-out" }
+        );
+        grid._saftiAnim = anim;
+        anim.onfinish = () => {
+          if (grid._saftiAnim !== anim) return;
+          grid._saftiAnim = null;
+          grid.hidden = true;
+          grid.style.height = "";
+          grid.style.overflow = "";
+          grid.style.opacity = "";
+        };
+      }
     };
 
-    setOpen(keyword !== "" || activeCategory === "bestseller" || index === 0);
+    const handleToggle = () => {
+      const isOpenNow = heading.getAttribute("aria-expanded") === "true";
+      setOpen(!isOpenNow, true);
+      syncToggleAllButton();
+    };
 
-    heading.addEventListener("click", () => setOpen(grid.hidden));
+    setOpen(keyword !== "" || activeCategory === "bestseller" || index === 0, false);
+
+    heading.addEventListener("click", handleToggle);
     heading.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        setOpen(grid.hidden);
+        handleToggle();
       }
     });
 
     section.append(heading, grid);
     container.appendChild(section);
 
+    let chip = null;
+    if (chipsContainer) {
+      chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "group-chip";
+      chip.textContent = group;
+      chip.addEventListener("click", () => {
+        setOpen(true, true);
+        syncToggleAllButton();
+        chipsContainer.querySelectorAll(".group-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        scrollToMenuGroup(section);
+      });
+      chipsContainer.appendChild(chip);
+    }
+
+    menuGroupControls.push({ group, section, grid, setOpen, heading, chip });
+
   });
+
+  syncToggleAllButton();
 
 }
 
@@ -2595,25 +5214,32 @@ document.addEventListener("keydown", event => {
 
 
 /* =========================================
-   9. MOBILE NAVIGATION
+   9. MOBILE NAVIGATION (AUTO-CLOSE)
 ========================================= */
 
 const mobileMenu = document.getElementById("mobile-menu");
 const navLinks = document.getElementById("nav-links");
+const navbarEl = document.querySelector(".navbar");
 
-mobileMenu?.addEventListener("click", () => {
+function setMobileNavOpen(open) {
+  if (!navLinks || !mobileMenu) return;
+  navLinks.classList.toggle("open", open);
+  mobileMenu.setAttribute("aria-expanded", String(open));
+}
 
-  navLinks?.classList.toggle("open");
-
+mobileMenu?.addEventListener("click", event => {
+  event.stopPropagation();
+  setMobileNavOpen(!navLinks?.classList.contains("open"));
 });
 
-
 navLinks?.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => setMobileNavOpen(false));
+});
 
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-  });
-
+document.addEventListener("click", event => {
+  if (navLinks?.classList.contains("open") && navbarEl && !navbarEl.contains(event.target)) {
+    setMobileNavOpen(false);
+  }
 });
 
 
@@ -2642,10 +5268,13 @@ if (toTopBtn) {
 const orderModal = document.getElementById("order-modal");
 const orderFab = document.getElementById("order-fab");
 const orderNoteInput = document.getElementById("order-note");
+const orderNameInput = document.getElementById("order-name");
+const orderFloorSelect = document.getElementById("order-floor");
 
 function openOrderModal() {
   if (!orderModal) return;
   updateOrderUI();
+  if (typeof updateStoreStatus === "function") updateStoreStatus();
   orderModal.classList.add("show");
   orderModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -2661,7 +5290,32 @@ function closeOrderModal() {
 orderFab?.addEventListener("click", openOrderModal);
 document.getElementById("order-modal-close")?.addEventListener("click", closeOrderModal);
 document.getElementById("order-modal-x")?.addEventListener("click", closeOrderModal);
+document.getElementById("order-copy")?.addEventListener("click", async function() {
+  if (orderItems.length === 0) return;
+  saveLastOrderSnapshot();
+  const text = buildOrderMessageText();
+  const originalText = this.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    this.textContent = "Tersalin ✓";
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    this.textContent = "Tersalin ✓";
+  }
+  setTimeout(() => {
+    this.textContent = originalText;
+  }, 1800);
+});
 document.getElementById("order-clear")?.addEventListener("click", () => {
+  if (orderItems.length === 0) return;
+  if (!window.confirm("Kosongkan semua catatan pesanan?")) return;
   clearOrder();
   closeOrderModal();
 });
@@ -2670,16 +5324,51 @@ const updateOrderSendHref = () => {
   if (sendEl) sendEl.href = buildOrderWhatsAppUrl();
 };
 orderNoteInput?.addEventListener("input", updateOrderSendHref);
-document.getElementById("order-name")?.addEventListener("input", updateOrderSendHref);
-document.getElementById("order-floor")?.addEventListener("change", updateOrderSendHref);
+orderNameInput?.addEventListener("input", () => {
+  saveOrderMeta();
+  updateOrderSendHref();
+});
+orderFloorSelect?.addEventListener("change", () => {
+  saveOrderMeta();
+  updateOrderSendHref();
+});
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeOrderModal();
 });
 
+document.getElementById("order-send")?.addEventListener("click", () => {
+  if (orderItems.length > 0) saveLastOrderSnapshot();
+});
+
+document.getElementById("toggle-all-groups")?.addEventListener("click", () => {
+  if (menuGroupControls.length === 0) return;
+  const allOpen = menuGroupControls.every(g => g.heading.getAttribute("aria-expanded") === "true");
+  menuGroupControls.forEach(g => g.setOpen(!allOpen, true));
+  syncToggleAllButton();
+});
+
+document.getElementById("repeat-order-btn")?.addEventListener("click", () => {
+  const items = getValidatedLastOrder();
+  if (items.length === 0) return;
+  if (orderItems.length > 0 && !window.confirm("Ganti catatan pesanan saat ini dengan pesanan terakhir?")) {
+    return;
+  }
+  orderItems = items;
+  saveOrder();
+  updateOrderUI();
+  openOrderModal();
+});
+
+document.getElementById("repeat-order-dismiss")?.addEventListener("click", () => {
+  try { localStorage.removeItem(ORDER_LAST_KEY); } catch (_) {}
+  renderRepeatOrderBar();
+});
+
+loadOrderMeta();
 renderMenu();
 updateOrderUI();
+renderRepeatOrderBar();
 
-console.log("SAFTI Coffee and Space website loaded!");
 
 
 /* =========================================
@@ -2697,7 +5386,7 @@ if ("IntersectionObserver" in window) {
   }, { threshold: 0.15 });
 
   document.querySelectorAll(
-    ".intro, .section-heading, .service-card, .facility-list, .live-music, .about-image, .about-content, .contact-section h2"
+    ".intro, .section-heading, .service-card, .facility-list, .floor-card, .wifi-card, .live-music, .about-image, .about-content, .faq-list, .contact-section h2"
   ).forEach(el => {
     el.classList.add("reveal");
     observer.observe(el);
@@ -2737,22 +5426,509 @@ function updateStoreStatus() {
   const openMins = 8 * 60 + 30; // 08.30
   const isSaturday = day === "Sat";
   const closeMins = isSaturday ? 24 * 60 : 23 * 60; // Sabtu 00.00, lainnya 23.00
+  const lastOrderMins = closeMins - LAST_ORDER_BEFORE_CLOSE_MINS;
   const closeLabel = isSaturday ? "00.00" : "23.00";
 
   const isOpen = mins >= openMins && mins < closeMins;
-  const label = isOpen
-    ? `Buka Sekarang · Tutup ${closeLabel} WIB`
-    : "Tutup Sekarang · Buka 08.30 WIB";
+  const isClosingSoon = isOpen && mins >= lastOrderMins;
+
+  let label;
+  if (isClosingSoon) {
+    label = `Segera Tutup · Last Order · Tutup ${closeLabel} WIB`;
+  } else if (isOpen) {
+    label = `Buka Sekarang · Tutup ${closeLabel} WIB`;
+  } else {
+    label = "Tutup Sekarang · Buka 08.30 WIB";
+  }
 
   els.forEach(el => {
-    el.classList.toggle("is-open", isOpen);
+    el.classList.toggle("is-open", isOpen && !isClosingSoon);
+    el.classList.toggle("is-closing", isClosingSoon);
     el.classList.toggle("is-closed", !isOpen);
     el.innerHTML = `<span class="status-dot"></span><span>${label}</span>`;
   });
+
+  const modalNotice = document.getElementById("order-closed-notice");
+  if (modalNotice) {
+    if (!isOpen) {
+      modalNotice.hidden = false;
+      modalNotice.classList.remove("is-closing");
+      modalNotice.textContent = "SAFTI sedang tutup sekarang (buka kembali pukul 08.30 WIB). Pesan tetap bisa dikirim ke WhatsApp untuk reservasi atau tanya-tanya pagi.";
+    } else if (isClosingSoon) {
+      modalNotice.hidden = false;
+      modalNotice.classList.add("is-closing");
+      modalNotice.textContent = `Sebentar lagi jam tutup (${closeLabel} WIB) · Last order segera berakhir. Konfirmasi ketersediaan menu ke waiter atau admin sebelum memesan ya.`;
+    } else {
+      modalNotice.hidden = true;
+      modalNotice.classList.remove("is-closing");
+      modalNotice.textContent = "";
+    }
+  }
 }
 
 updateStoreStatus();
 setInterval(updateStoreStatus, 60000);
+
+
+/* =========================================
+   14. PARALLAX SCROLLING
+========================================= */
+
+(function initParallax() {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) return;
+
+  const heroImage = document.querySelector(".hero-image");
+  const heroCaption = document.querySelector(".hero-caption");
+  const aboutImage = document.querySelector(".about-image");
+
+  let ticking = false;
+
+  function updateParallax() {
+    const scrollY = window.scrollY;
+    const vh = window.innerHeight;
+
+    // 1. Parallax foto Hero & caption (aktif saat masih di area atas)
+    if (heroImage && scrollY < vh * 1.5) {
+      const heroOffset = Math.min(scrollY * 0.25, 140);
+      heroImage.style.setProperty("--parallax-hero", `${heroOffset}px`);
+
+      if (heroCaption) {
+        const captionOffset = Math.max(scrollY * -0.12, -60);
+        heroCaption.style.setProperty("--parallax-caption", `${captionOffset}px`);
+      }
+    }
+
+    // 2. Parallax foto About (aktif saat bagian Tentang masuk layar)
+    if (aboutImage) {
+      const rect = aboutImage.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < vh) {
+        const progress = (vh - rect.top) / (vh + rect.height) - 0.5;
+        const aboutOffset = progress * 55;
+        aboutImage.style.setProperty("--parallax-about", `${aboutOffset}px`);
+      }
+    }
+
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  updateParallax();
+})();
+
+
+/* =========================================
+   15. SCROLL SPY NAVBAR
+========================================= */
+
+(function initScrollSpy() {
+  const sections = ["home", "menu", "services", "about", "contact"]
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+  const links = [...document.querySelectorAll("#nav-links a[href^='#']")];
+  if (sections.length === 0 || links.length === 0) return;
+
+  let spyTicking = false;
+
+  function updateActiveNav() {
+    const scrollPos = window.scrollY + 140;
+    let currentId = sections[0].id;
+
+    for (const sec of sections) {
+      if (sec.offsetTop <= scrollPos) {
+        currentId = sec.id;
+      }
+    }
+
+    links.forEach(link => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+    });
+
+    spyTicking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!spyTicking) {
+      window.requestAnimationFrame(updateActiveNav);
+      spyTicking = true;
+    }
+  }, { passive: true });
+
+  updateActiveNav();
+})();
+
+
+/* =========================================
+   16. MODE GELAP (HIJAU - EMAS)
+========================================= */
+
+(function initThemeToggle() {
+  const THEME_KEY = "safti_theme_v1";
+  const btn = document.getElementById("theme-toggle");
+  const metaColor = document.getElementById("theme-color-meta");
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute("aria-label", isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+    }
+    if (metaColor) {
+      metaColor.setAttribute("content", isDark ? "#0c1915" : "#172d27");
+    }
+  }
+
+  const saved = (() => {
+    try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+  })();
+  applyTheme(saved === "dark" ? "dark" : "light");
+
+  let themeTimer = null;
+  btn?.addEventListener("click", () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) {
+      document.documentElement.classList.add("theme-transition");
+      clearTimeout(themeTimer);
+      themeTimer = setTimeout(() => {
+        document.documentElement.classList.remove("theme-transition");
+      }, 420);
+    }
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+  });
+})();
+
+
+/* =========================================
+   17. BANNER PENGUMUMAN ATAS
+========================================= */
+
+(function initAnnouncement() {
+  const bar = document.getElementById("announcement-bar");
+  const textEl = document.getElementById("announcement-text");
+  const linkEl = document.getElementById("announcement-link");
+  const closeBtn = document.getElementById("announcement-close");
+
+  if (!bar || !textEl || !ANNOUNCEMENT || !ANNOUNCEMENT.enabled || !ANNOUNCEMENT.text) return;
+
+  const dismissKey = `safti_announcement_dismissed:${ANNOUNCEMENT.text}`;
+  try {
+    if (sessionStorage.getItem(dismissKey) === "1") return;
+  } catch (_) {}
+
+  textEl.textContent = ANNOUNCEMENT.text;
+
+  if (linkEl && ANNOUNCEMENT.link) {
+    linkEl.href = ANNOUNCEMENT.link;
+    linkEl.textContent = ANNOUNCEMENT.linkLabel || "Selengkapnya →";
+    linkEl.hidden = false;
+  }
+
+  bar.hidden = false;
+
+  closeBtn?.addEventListener("click", () => {
+    bar.hidden = true;
+    try { sessionStorage.setItem(dismissKey, "1"); } catch (_) {}
+  });
+})();
+
+
+/* =========================================
+   18. ULASAN GOOGLE & BAGIKAN MENU
+========================================= */
+
+(function initReviewAndShare() {
+  const reviewLink = document.getElementById("review-link");
+  if (reviewLink && GOOGLE_REVIEW_URL) {
+    reviewLink.href = GOOGLE_REVIEW_URL;
+  }
+
+  async function shareMenu(triggerBtn) {
+    const shareUrl = window.location.href;
+    const shareData = {
+      title: "SAFTI — Coffee & Space",
+      text: "Cek menu lengkap & ruang 4 lantai SAFTI Coffee and Space di Soho Patra Park, Cirebon.",
+      url: shareUrl
+    };
+
+    if (navigator.share && window.location.protocol.startsWith("http")) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    const originalText = triggerBtn.textContent;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      triggerBtn.textContent = "Link tersalin ✓";
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = shareUrl;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      triggerBtn.textContent = "Link tersalin ✓";
+    }
+    setTimeout(() => {
+      triggerBtn.textContent = originalText;
+    }, 2000);
+  }
+
+  document.querySelectorAll("[data-share-menu]").forEach(btn => {
+    btn.addEventListener("click", () => shareMenu(btn));
+  });
+})();
+
+
+/* =========================================
+   19. FAQ ACCORDION
+========================================= */
+
+(function initFAQ() {
+  const faqList = document.getElementById("faq-list");
+  if (!faqList || !Array.isArray(FAQ_ITEMS) || FAQ_ITEMS.length === 0) return;
+
+  faqList.innerHTML = "";
+  FAQ_ITEMS.forEach(item => {
+    const details = document.createElement("details");
+    details.className = "faq-item";
+
+    const summary = document.createElement("summary");
+    summary.className = "faq-question";
+    summary.textContent = item.q;
+
+    const answer = document.createElement("div");
+    answer.className = "faq-answer";
+
+    const inner = document.createElement("div");
+    inner.className = "faq-answer-inner";
+    inner.textContent = item.a;
+    answer.appendChild(inner);
+
+    summary.addEventListener("click", event => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced || typeof answer.animate !== "function") return;
+
+      event.preventDefault();
+      if (details._saftiAnim) {
+        details._saftiAnim.cancel();
+        details._saftiAnim = null;
+      }
+
+      const isCurrentlyOpen = details.open && details.dataset.closing !== "1";
+
+      if (!isCurrentlyOpen) {
+        details.dataset.closing = "0";
+        details.open = true;
+        const startH = answer.style.height ? answer.getBoundingClientRect().height : 0;
+        const targetH = inner.scrollHeight;
+        const anim = answer.animate(
+          [
+            { height: startH + "px", opacity: 0 },
+            { height: targetH + "px", opacity: 1 }
+          ],
+          { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        details._saftiAnim = anim;
+        anim.onfinish = () => {
+          if (details._saftiAnim !== anim) return;
+          details._saftiAnim = null;
+          answer.style.height = "";
+          answer.style.opacity = "";
+        };
+      } else {
+        details.dataset.closing = "1";
+        const startH = answer.getBoundingClientRect().height || inner.scrollHeight;
+        const anim = answer.animate(
+          [
+            { height: startH + "px", opacity: 1 },
+            { height: "0px", opacity: 0 }
+          ],
+          { duration: 220, easing: "ease-in-out" }
+        );
+        details._saftiAnim = anim;
+        anim.onfinish = () => {
+          if (details._saftiAnim !== anim) return;
+          details._saftiAnim = null;
+          details.open = false;
+          details.dataset.closing = "0";
+          answer.style.height = "";
+          answer.style.opacity = "";
+        };
+      }
+    });
+
+    details.append(summary, answer);
+    faqList.appendChild(details);
+  });
+})();
+
+
+/* =========================================
+   20. PROGRES BACA & NAVBAR KACA SAAT SCROLL
+========================================= */
+
+(function initScrollChrome() {
+  const navbar = document.querySelector(".navbar");
+  const progressBar = document.getElementById("scroll-progress");
+  if (!navbar && !progressBar) return;
+
+  let ticking = false;
+
+  function updateChrome() {
+    const scrollY = window.scrollY;
+    if (navbar) {
+      navbar.classList.toggle("is-scrolled", scrollY > 24);
+    }
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(updateChrome);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  updateChrome();
+})();
+
+
+/* =========================================
+   21. AKSES WI-FI & SALIN PASSWORD
+========================================= */
+
+(function initWifiCard() {
+  const wifiList = document.getElementById("wifi-list");
+  const wifiCard = document.getElementById("wifi-card");
+  const wifiChip = document.getElementById("wifi-chip");
+  if (!wifiList || !Array.isArray(WIFI_INFO) || WIFI_INFO.length === 0) return;
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+  }
+
+  wifiList.innerHTML = "";
+  WIFI_INFO.forEach(item => {
+    if (!item || !item.password) return;
+
+    const card = document.createElement("div");
+    card.className = "wifi-item";
+
+    const top = document.createElement("div");
+    top.className = "wifi-item-top";
+
+    const meta = document.createElement("div");
+
+    const areaEl = document.createElement("span");
+    areaEl.className = "wifi-item-area";
+    areaEl.textContent = item.area;
+    meta.appendChild(areaEl);
+
+    if (item.scope) {
+      const scopeEl = document.createElement("p");
+      scopeEl.className = "wifi-item-scope";
+      scopeEl.textContent = item.scope;
+      meta.appendChild(scopeEl);
+    }
+
+    if (item.ssid && item.ssid.trim() !== "") {
+      const ssidEl = document.createElement("p");
+      ssidEl.className = "wifi-ssid";
+      ssidEl.textContent = `Nama jaringan: ${item.ssid.trim()}`;
+      meta.appendChild(ssidEl);
+    }
+
+    top.appendChild(meta);
+
+    const passRow = document.createElement("div");
+    passRow.className = "wifi-pass-row";
+
+    const passWrap = document.createElement("div");
+    passWrap.className = "wifi-pass-wrap";
+
+    const passLabel = document.createElement("span");
+    passLabel.className = "wifi-pass-label";
+    passLabel.textContent = "PASSWORD";
+
+    const passCode = document.createElement("code");
+    passCode.className = "wifi-pass";
+    passCode.textContent = item.password;
+
+    passWrap.append(passLabel, passCode);
+
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "wifi-copy-btn";
+    copyBtn.textContent = "Salin";
+    copyBtn.setAttribute("aria-label", `Salin password Wi-Fi ${item.area}`);
+
+    let timer = null;
+    copyBtn.addEventListener("click", async () => {
+      await copyText(item.password);
+      copyBtn.textContent = "Tersalin ✓";
+      copyBtn.classList.add("is-copied");
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        copyBtn.textContent = "Salin";
+        copyBtn.classList.remove("is-copied");
+      }, 1800);
+    });
+
+    passRow.append(passWrap, copyBtn);
+    card.append(top, passRow);
+    wifiList.appendChild(card);
+  });
+
+  if (wifiChip && wifiCard) {
+    let hiTimer = null;
+    wifiChip.addEventListener("click", () => {
+      wifiCard.classList.add("is-highlighted");
+      clearTimeout(hiTimer);
+      hiTimer = setTimeout(() => {
+        wifiCard.classList.remove("is-highlighted");
+      }, 1400);
+    });
+  }
+})();
   </script>
 
 </body>
